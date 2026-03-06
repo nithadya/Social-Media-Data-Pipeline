@@ -1,0 +1,32 @@
+# ============================================================
+# TalkWatch MVP — Python Dependencies
+# ============================================================
+# Install: pip install -r requirements.txt
+# ============================================================
+
+# ── Web Framework ──
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+
+# ── Database (async) ──
+sqlalchemy[asyncio]==2.0.36
+aiosqlite==0.20.0           # SQLite async driver (MVP)
+# asyncpg==0.30.0           # PostgreSQL async driver (uncomment for production)
+
+# ── Auth & Security ──
+passlib[bcrypt]==1.7.4
+python-jose[cryptography]==3.3.0
+pydantic[email]==2.10.4
+pydantic-settings==2.7.1
+
+# ── Twitter / X API ──
+tweepy==4.14.0
+
+# ── Apify (Instagram & Facebook scraping) ──
+apify-client==1.8.1
+
+# ── Utilities ──
+python-dotenv==1.0.1
+python-multipart==0.0.20    # For form data parsing
+httpx==0.28.1               # Async HTTP client
+python-dateutil==2.9.0      # Date parsing

@@ -1,64 +1,70 @@
-"""
-Project schemas — request/response models for project CRUD.
-"""
-
-from datetime import datetime
+from datetime import date, datetime
+from enum import Enum
 from typing import Optional
-from pydantic import BaseModel, Field
+
+from pydantic import BaseModel, field_validator, model_validator
 
 
-# ── Allowed platform choices ──
-ALLOWED_PLATFORMS = ["twitter", "instagram", "facebook"]
+class TimeframeType(str, Enum):
+    LAST_24_HOURS = "last_24_hours"
+    LAST_7_DAYS = "last_7_days"
+    LAST_30_DAYS = "last_30_days"
+    LAST_90_DAYS = "last_90_days"
+    CUSTOM = "custom"
 
 
-# ── Request schemas ──
+ALLOWED_PLATFORMS = {"twitter", "instagram", "google"}
+
 
 class ProjectCreate(BaseModel):
-    """Schema for creating a new project."""
-    name: str = Field(..., min_length=1, max_length=255, examples=["Brand Monitor Q1"])
-    description: Optional[str] = Field(None, max_length=2000, examples=["Track mentions of our brand"])
-    keywords: list[str] = Field(
-        ...,
-        min_length=1,
-        max_length=20,
-        examples=[["python", "fastapi", "backend"]],
-        description="1–20 keywords to monitor",
-    )
-    start_date: datetime = Field(..., examples=["2026-01-01T00:00:00Z"])
-    end_date: datetime = Field(..., examples=["2026-03-01T00:00:00Z"])
-    platforms: list[str] = Field(
-        ...,
-        min_length=1,
-        examples=[["twitter", "instagram"]],
-        description=f"Platforms to collect from. Allowed: {ALLOWED_PLATFORMS}",
-    )
+    name: str
+    description: Optional[str] = None
+    keywords: list[str]
+    platforms: list[str]
+    timeframe_type: TimeframeType
+    start_date: Optional[date] = None
+    end_date: Optional[date] = None
 
+    @field_validator("keywords")
+    @classmethod
+    def keywords_not_empty(cls, v: list[str]) -> list[str]:
+        cleaned = [k.strip() for k in v if k.strip()]
+        if not cleaned:
+            raise ValueError("At least one keyword is required")
+        return cleaned
 
-class ProjectUpdate(BaseModel):
-    """Schema for updating an existing project (all fields optional)."""
-    name: Optional[str] = Field(None, min_length=1, max_length=255)
-    description: Optional[str] = Field(None, max_length=2000)
-    keywords: Optional[list[str]] = Field(None, min_length=1, max_length=20)
-    start_date: Optional[datetime] = None
-    end_date: Optional[datetime] = None
-    platforms: Optional[list[str]] = None
+    @field_validator("platforms")
+    @classmethod
+    def platforms_valid(cls, v: list[str]) -> list[str]:
+        cleaned = [p.strip().lower() for p in v if p.strip()]
+        if not cleaned:
+            raise ValueError("At least one platform is required")
+        invalid = set(cleaned) - ALLOWED_PLATFORMS
+        if invalid:
+            raise ValueError(f"Invalid platforms: {invalid}. Allowed: {ALLOWED_PLATFORMS}")
+        return cleaned
 
+    @model_validator(mode="after")
+    def validate_custom_dates(self):
+        if self.timeframe_type == TimeframeType.CUSTOM:
+            if not self.start_date or not self.end_date:
+                raise ValueError("start_date and end_date are required for custom timeframe")
+            if self.start_date > self.end_date:
+                raise ValueError("start_date must be before end_date")
+        return self
 
-# ── Response schemas ──
 
 class ProjectResponse(BaseModel):
     id: str
-    user_id: str
     name: str
     description: Optional[str]
     keywords: list[str]
-    start_date: datetime
-    end_date: datetime
     platforms: list[str]
+    timeframe_type: str
+    start_date: Optional[date]
+    end_date: Optional[date]
     status: str
     created_at: datetime
-    updated_at: datetime
-    data_count: int = 0  # total collected data items
 
     model_config = {"from_attributes": True}
 

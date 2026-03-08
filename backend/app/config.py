@@ -1,36 +1,27 @@
-"""
-TalkWatch MVP — Application Configuration
-Loads settings from environment variables / .env file.
-"""
-
 from pydantic_settings import BaseSettings
-from typing import Optional
 
 
 class Settings(BaseSettings):
-    # ── App ──
-    APP_NAME: str = "TalkWatch-MVP"
-    DEBUG: bool = True
-    SECRET_KEY: str = "change-me-in-production"
-    ALGORITHM: str = "HS256"
-    ACCESS_TOKEN_EXPIRE_MINUTES: int = 1440  # 24 hours
+    # Database
+    DATABASE_URL: str = "postgresql+asyncpg://talkwatch:talkwatch123@localhost:5432/talkwatch_db"
 
-    # ── Database ──
-    DATABASE_URL: str = "sqlite+aiosqlite:///./talkwatch.db"
+    # JWT
+    JWT_SECRET_KEY: str = "change-this-secret-key"
+    JWT_ALGORITHM: str = "HS256"
+    JWT_EXPIRE_MINUTES: int = 1440  # 24 hours
 
-    # ── Twitter / X ──
-    TWITTER_API_KEY: Optional[str] = None
-    TWITTER_API_SECRET: Optional[str] = None
-    TWITTER_BEARER_TOKEN: Optional[str] = None
+    # Apify
+    APIFY_API_TOKEN: str = ""
 
-    # ── Apify (Instagram & Facebook) ──
-    APIFY_API_TOKEN: Optional[str] = None
-    APIFY_INSTAGRAM_ACTOR: str = "apify/instagram-hashtag-scraper"
-    APIFY_FACEBOOK_ACTOR: str = "apify/facebook-posts-scraper"
+    # LLM
+    GEMINI_API_KEY: str = ""
+    GROQ_API_KEY: str = ""
 
-    class Config:
-        env_file = ".env"
-        env_file_encoding = "utf-8"
+    # Ngrok
+    NGROK_AUTH_TOKEN: str = ""
+    USE_NGROK: bool = False
+
+    model_config = {"env_file": ".env", "extra": "ignore"}
 
 
 settings = Settings()

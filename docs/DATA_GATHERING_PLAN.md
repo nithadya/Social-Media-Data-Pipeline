@@ -65,13 +65,13 @@ The system must automatically collect and store all relevant data after a user c
 
 ### Recommended Strategy
 
-| Platform | Method | Cost | API Key Required |
-|----------|--------|------|-----------------|
-| **Twitter / X** | Apify Twitter Scraper | $0 (free tier) | Apify token (free) |
-| **Instagram** | Apify Instagram Hashtag Scraper | $0 (free tier) | Same Apify token |
-| **Web Browsing** | DuckDuckGo (search) + Trafilatura (extraction) | $0 | None |
-| **Web (bonus)** | Google Custom Search + NewsAPI.org | $0 (free tiers) | Free API keys |
-| **TOTAL** | | **$0 for MVP testing** | |
+| Platform         | Method                                         | Cost                   | API Key Required   |
+| ---------------- | ---------------------------------------------- | ---------------------- | ------------------ |
+| **Twitter / X**  | Apify Twitter Scraper                          | $0 (free tier)         | Apify token (free) |
+| **Instagram**    | Apify Instagram Hashtag Scraper                | $0 (free tier)         | Same Apify token   |
+| **Web Browsing** | DuckDuckGo (search) + Trafilatura (extraction) | $0                     | None               |
+| **Web (bonus)**  | Google Custom Search + NewsAPI.org             | $0 (free tiers)        | Free API keys      |
+| **TOTAL**        |                                                | **$0 for MVP testing** |                    |
 
 ### Why This Stack
 
@@ -88,18 +88,18 @@ The system must automatically collect and store all relevant data after a user c
 
 ### 2.1 All Available Options
 
-| # | Option | How It Works | Monthly Cost | API Key | Reliability | Legal Risk | Timeframe Filter | Setup Time |
-|---|--------|-------------|-------------|---------|-------------|------------|------------------|------------|
-| 1 | **Apify Twitter Scraper** | Managed cloud scraper via Apify platform | $0 (free: $5 credits/mo) to $49 | Apify token (free signup) | ⭐⭐⭐⭐ Good | ⚠️ Low-Medium (scraping X) | ✅ Yes (filter after) | 15 min |
-| 2 | **Twitter Official API v2 (Basic)** | Official REST API via Bearer Token | **$100/mo** | Twitter Bearer Token | ⭐⭐⭐⭐⭐ Best | ✅ None (official) | ✅ Yes (`start_time`/`end_time`) | 30 min |
-| 3 | **Twitter Official API v2 (Pro)** | Official REST API, full archive | **$5,000/mo** | Twitter Bearer Token | ⭐⭐⭐⭐⭐ Best | ✅ None | ✅ Yes (full history) | 30 min |
-| 4 | **SocialData.tools** | Unofficial Twitter data API | ~$3.50 per 1,000 tweets | SocialData API key | ⭐⭐⭐⭐ Good | ⚠️ Medium (unofficial) | ✅ Yes | 15 min |
-| 5 | **RapidAPI Twitter APIs** | Third-party API wrappers on RapidAPI marketplace | $0–$30/mo | RapidAPI key | ⭐⭐⭐ Variable | ⚠️ Medium | ✅ Varies | 20 min |
-| 6 | **Bright Data Twitter Dataset** | Pre-collected or on-demand datasets | $500+/mo | Bright Data account | ⭐⭐⭐⭐⭐ Best | ⚠️ Medium | ✅ Yes | 1 hour |
-| 7 | **Phantombuster Twitter** | Automation + extraction tool | $69–$439/mo | Phantombuster account | ⭐⭐⭐ Good | ⚠️ Medium | ✅ Limited | 30 min |
-| 8 | **Selenium/Playwright self-scrape** | Build your own scraper | $0 (dev time) | None | ⭐ Poor | ⚠️ High | ✅ Manual | 2-5 days |
-| 9 | **snscrape** (Python lib) | Open-source Twitter scraper | $0 | None | ⭐⭐ Broken | ⚠️ High | ✅ Yes | 1 hour |
-| 10 | **Nitter RSS feeds** | Open-source Twitter frontend | $0 | None | ⭐ Dead | ⚠️ High | ❌ No | N/A |
+| #   | Option                              | How It Works                                     | Monthly Cost                    | API Key                   | Reliability     | Legal Risk                 | Timeframe Filter                 | Setup Time |
+| --- | ----------------------------------- | ------------------------------------------------ | ------------------------------- | ------------------------- | --------------- | -------------------------- | -------------------------------- | ---------- |
+| 1   | **Apify Twitter Scraper**           | Managed cloud scraper via Apify platform         | $0 (free: $5 credits/mo) to $49 | Apify token (free signup) | ⭐⭐⭐⭐ Good   | ⚠️ Low-Medium (scraping X) | ✅ Yes (filter after)            | 15 min     |
+| 2   | **Twitter Official API v2 (Basic)** | Official REST API via Bearer Token               | **$100/mo**                     | Twitter Bearer Token      | ⭐⭐⭐⭐⭐ Best | ✅ None (official)         | ✅ Yes (`start_time`/`end_time`) | 30 min     |
+| 3   | **Twitter Official API v2 (Pro)**   | Official REST API, full archive                  | **$5,000/mo**                   | Twitter Bearer Token      | ⭐⭐⭐⭐⭐ Best | ✅ None                    | ✅ Yes (full history)            | 30 min     |
+| 4   | **SocialData.tools**                | Unofficial Twitter data API                      | ~$3.50 per 1,000 tweets         | SocialData API key        | ⭐⭐⭐⭐ Good   | ⚠️ Medium (unofficial)     | ✅ Yes                           | 15 min     |
+| 5   | **RapidAPI Twitter APIs**           | Third-party API wrappers on RapidAPI marketplace | $0–$30/mo                       | RapidAPI key              | ⭐⭐⭐ Variable | ⚠️ Medium                  | ✅ Varies                        | 20 min     |
+| 6   | **Bright Data Twitter Dataset**     | Pre-collected or on-demand datasets              | $500+/mo                        | Bright Data account       | ⭐⭐⭐⭐⭐ Best | ⚠️ Medium                  | ✅ Yes                           | 1 hour     |
+| 7   | **Phantombuster Twitter**           | Automation + extraction tool                     | $69–$439/mo                     | Phantombuster account     | ⭐⭐⭐ Good     | ⚠️ Medium                  | ✅ Limited                       | 30 min     |
+| 8   | **Selenium/Playwright self-scrape** | Build your own scraper                           | $0 (dev time)                   | None                      | ⭐ Poor         | ⚠️ High                    | ✅ Manual                        | 2-5 days   |
+| 9   | **snscrape** (Python lib)           | Open-source Twitter scraper                      | $0                              | None                      | ⭐⭐ Broken     | ⚠️ High                    | ✅ Yes                           | 1 hour     |
+| 10  | **Nitter RSS feeds**                | Open-source Twitter frontend                     | $0                              | None                      | ⭐ Dead         | ⚠️ High                    | ❌ No                            | N/A        |
 
 ### 2.2 Recommended Option: Apify Twitter Scraper
 
@@ -114,75 +114,75 @@ The system must automatically collect and store all relevant data after a user c
 
 #### Apify Twitter Scraper Details
 
-| Detail | Info |
-|--------|------|
-| **Actor Name** | Twitter Scraper |
-| **Actor URL** | https://apify.com/apify/twitter-scraper |
-| **Actor ID** | `apify/twitter-scraper` |
-| **Apify Signup** | https://apify.com/sign-up |
+| Detail             | Info                                           |
+| ------------------ | ---------------------------------------------- |
+| **Actor Name**     | Twitter Scraper                                |
+| **Actor URL**      | https://apify.com/apify/twitter-scraper        |
+| **Actor ID**       | `apify/twitter-scraper`                        |
+| **Apify Signup**   | https://apify.com/sign-up                      |
 | **API Token Page** | https://console.apify.com/account/integrations |
-| **SDK (Python)** | https://github.com/apify/apify-client-python |
-| **SDK Install** | `pip install apify-client` |
-| **Pricing** | https://apify.com/pricing |
+| **SDK (Python)**   | https://github.com/apify/apify-client-python   |
+| **SDK Install**    | `pip install apify-client`                     |
+| **Pricing**        | https://apify.com/pricing                      |
 
 #### Search Capabilities
 
-| Search Type | How | Example Input |
-|-------------|-----|---------------|
-| **By keyword** | `searchTerms` parameter | `["artificial intelligence", "machine learning"]` |
-| **By hashtag** | Same parameter with # | `["#AI", "#machinelearning"]` |
-| **By user timeline** | `twitterHandles` parameter | `["@elonmusk", "@OpenAI"]` |
-| **By URL** | `urls` parameter | Direct tweet URLs |
-| **Search mode** | `searchMode` parameter | `"live"` (recent), `"top"` (popular), `"user"` (people) |
+| Search Type          | How                        | Example Input                                           |
+| -------------------- | -------------------------- | ------------------------------------------------------- |
+| **By keyword**       | `searchTerms` parameter    | `["artificial intelligence", "machine learning"]`       |
+| **By hashtag**       | Same parameter with #      | `["#AI", "#machinelearning"]`                           |
+| **By user timeline** | `twitterHandles` parameter | `["@elonmusk", "@OpenAI"]`                              |
+| **By URL**           | `urls` parameter           | Direct tweet URLs                                       |
+| **Search mode**      | `searchMode` parameter     | `"live"` (recent), `"top"` (popular), `"user"` (people) |
 
 #### Actor Input Configuration
 
 ```json
 {
-    "searchTerms": ["artificial intelligence", "machine learning"],
-    "searchMode": "live",
-    "maxTweets": 100,
-    "addUserInfo": true,
-    "scrapeTweetReplies": false,
-    "includeUnavailableUsers": false
+  "searchTerms": ["artificial intelligence", "machine learning"],
+  "searchMode": "live",
+  "maxTweets": 100,
+  "addUserInfo": true,
+  "scrapeTweetReplies": false,
+  "includeUnavailableUsers": false
 }
 ```
 
 #### Actor Output Fields
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `id` | string | Tweet ID |
-| `url` | string | Full tweet URL (https://x.com/user/status/id) |
-| `text` | string | Full tweet text (including expanded) |
-| `retweetCount` | integer | Number of retweets |
-| `likeCount` | integer | Number of likes |
-| `replyCount` | integer | Number of replies |
-| `viewCount` | integer | Number of views (impressions) |
-| `bookmarkCount` | integer | Number of bookmarks |
-| `quoteCount` | integer | Number of quote tweets |
-| `createdAt` | string | ISO 8601 datetime (`2026-03-05T14:30:00.000Z`) |
-| `lang` | string | Language code (`en`, `es`, `fr`, etc.) |
-| `hashtags` | array | List of hashtags used (`["AI", "tech"]`) |
-| `mentionedUsers` | array | List of @mentioned users |
-| `isRetweet` | boolean | Whether this is a retweet |
-| `isReply` | boolean | Whether this is a reply |
-| `isQuote` | boolean | Whether this is a quote tweet |
-| `conversationId` | string | ID of the conversation thread |
-| `inReplyToId` | string | ID of the tweet being replied to |
-| `media` | array | Attached images/videos (URLs, types) |
-| `place` | object | Location data if available |
-| **Author fields (when `addUserInfo: true`):** | | |
-| `author.userName` | string | Username (handle) |
-| `author.name` | string | Display name |
-| `author.followers` | integer | Follower count |
-| `author.following` | integer | Following count |
-| `author.profileImageUrl` | string | Avatar URL |
-| `author.isVerified` | boolean | Verified/blue checkmark |
-| `author.isBlueVerified` | boolean | Blue subscription verified |
-| `author.description` | string | Bio text |
-| `author.location` | string | Profile location |
-| `author.statusesCount` | integer | Total tweets by user |
+| Field                                         | Type    | Description                                    |
+| --------------------------------------------- | ------- | ---------------------------------------------- |
+| `id`                                          | string  | Tweet ID                                       |
+| `url`                                         | string  | Full tweet URL (https://x.com/user/status/id)  |
+| `text`                                        | string  | Full tweet text (including expanded)           |
+| `retweetCount`                                | integer | Number of retweets                             |
+| `likeCount`                                   | integer | Number of likes                                |
+| `replyCount`                                  | integer | Number of replies                              |
+| `viewCount`                                   | integer | Number of views (impressions)                  |
+| `bookmarkCount`                               | integer | Number of bookmarks                            |
+| `quoteCount`                                  | integer | Number of quote tweets                         |
+| `createdAt`                                   | string  | ISO 8601 datetime (`2026-03-05T14:30:00.000Z`) |
+| `lang`                                        | string  | Language code (`en`, `es`, `fr`, etc.)         |
+| `hashtags`                                    | array   | List of hashtags used (`["AI", "tech"]`)       |
+| `mentionedUsers`                              | array   | List of @mentioned users                       |
+| `isRetweet`                                   | boolean | Whether this is a retweet                      |
+| `isReply`                                     | boolean | Whether this is a reply                        |
+| `isQuote`                                     | boolean | Whether this is a quote tweet                  |
+| `conversationId`                              | string  | ID of the conversation thread                  |
+| `inReplyToId`                                 | string  | ID of the tweet being replied to               |
+| `media`                                       | array   | Attached images/videos (URLs, types)           |
+| `place`                                       | object  | Location data if available                     |
+| **Author fields (when `addUserInfo: true`):** |         |                                                |
+| `author.userName`                             | string  | Username (handle)                              |
+| `author.name`                                 | string  | Display name                                   |
+| `author.followers`                            | integer | Follower count                                 |
+| `author.following`                            | integer | Following count                                |
+| `author.profileImageUrl`                      | string  | Avatar URL                                     |
+| `author.isVerified`                           | boolean | Verified/blue checkmark                        |
+| `author.isBlueVerified`                       | boolean | Blue subscription verified                     |
+| `author.description`                          | string  | Bio text                                       |
+| `author.location`                             | string  | Profile location                               |
+| `author.statusesCount`                        | integer | Total tweets by user                           |
 
 #### Python Implementation
 
@@ -213,14 +213,14 @@ for item in client.dataset(run["defaultDatasetId"]).iterate_items():
 
 #### Cost Estimation (Apify Free Tier)
 
-| Metric | Free Tier Limit |
-|--------|----------------|
-| Platform credits | $5/month |
-| Typical cost per 100 tweets | ~$0.10–$0.50 |
-| Estimated tweets per month | ~500–2,500 tweets |
-| Actor compute units per run | ~0.01–0.05 CU |
-| Storage | 5 GB/month |
-| Scheduled runs | Unlimited |
+| Metric                      | Free Tier Limit   |
+| --------------------------- | ----------------- |
+| Platform credits            | $5/month          |
+| Typical cost per 100 tweets | ~$0.10–$0.50      |
+| Estimated tweets per month  | ~500–2,500 tweets |
+| Actor compute units per run | ~0.01–0.05 CU     |
+| Storage                     | 5 GB/month        |
+| Scheduled runs              | Unlimited         |
 
 ---
 
@@ -228,61 +228,61 @@ for item in client.dataset(run["defaultDatasetId"]).iterate_items():
 
 Use this if the client is willing to pay $100/month for the most reliable option.
 
-| Detail | Info |
-|--------|------|
-| **Developer Portal** | https://developer.x.com/en/portal/dashboard |
-| **API v2 Documentation** | https://developer.x.com/en/docs/twitter-api |
-| **Pricing** | https://developer.x.com/en/portal/products |
-| **Python Library** | `tweepy` — https://docs.tweepy.org/en/stable/ |
-| **Install** | `pip install tweepy` |
+| Detail                   | Info                                          |
+| ------------------------ | --------------------------------------------- |
+| **Developer Portal**     | https://developer.x.com/en/portal/dashboard   |
+| **API v2 Documentation** | https://developer.x.com/en/docs/twitter-api   |
+| **Pricing**              | https://developer.x.com/en/portal/products    |
+| **Python Library**       | `tweepy` — https://docs.tweepy.org/en/stable/ |
+| **Install**              | `pip install tweepy`                          |
 
 #### Pricing Tiers
 
-| Tier | Monthly Cost | Read Tweets/mo | Search | History |
-|------|-------------|---------------|--------|---------|
-| Free | $0 | ❌ 0 (write only) | ❌ No | ❌ No |
-| Basic | $100 | 10,000 | ✅ Recent (7 days) | 7 days |
-| Pro | $5,000 | 1,000,000 | ✅ Full archive | All time |
-| Enterprise | $42,000+ | Unlimited | ✅ Full firehose | All time |
+| Tier       | Monthly Cost | Read Tweets/mo    | Search             | History  |
+| ---------- | ------------ | ----------------- | ------------------ | -------- |
+| Free       | $0           | ❌ 0 (write only) | ❌ No              | ❌ No    |
+| Basic      | $100         | 10,000            | ✅ Recent (7 days) | 7 days   |
+| Pro        | $5,000       | 1,000,000         | ✅ Full archive    | All time |
+| Enterprise | $42,000+     | Unlimited         | ✅ Full firehose   | All time |
 
 #### Key Endpoints
 
-| Endpoint | What It Does | Tier Required |
-|----------|-------------|---------------|
-| `GET /2/tweets/search/recent` | Search tweets from last 7 days by keyword | Basic ($100) |
-| `GET /2/tweets/search/all` | Search ALL tweets ever (full archive) | Pro ($5,000) |
-| `GET /2/tweets/counts/recent` | Count matching tweets (7 days) | Basic ($100) |
-| `GET /2/tweets/:id` | Get a specific tweet by ID | Basic ($100) |
-| `GET /2/users/:id/tweets` | Get tweets from a specific user | Basic ($100) |
-| `GET /2/users/by/username/:username` | Look up user by username | Basic ($100) |
+| Endpoint                             | What It Does                              | Tier Required |
+| ------------------------------------ | ----------------------------------------- | ------------- |
+| `GET /2/tweets/search/recent`        | Search tweets from last 7 days by keyword | Basic ($100)  |
+| `GET /2/tweets/search/all`           | Search ALL tweets ever (full archive)     | Pro ($5,000)  |
+| `GET /2/tweets/counts/recent`        | Count matching tweets (7 days)            | Basic ($100)  |
+| `GET /2/tweets/:id`                  | Get a specific tweet by ID                | Basic ($100)  |
+| `GET /2/users/:id/tweets`            | Get tweets from a specific user           | Basic ($100)  |
+| `GET /2/users/by/username/:username` | Look up user by username                  | Basic ($100)  |
 
 #### Rate Limits (Basic Tier)
 
-| Endpoint | Per 15 min | Per App |
-|----------|-----------|---------|
-| Tweet search | 60 requests | 60 |
-| Tweet lookup | 300 requests | 300 |
-| User lookup | 300 requests | 300 |
-| Tweet counts | 300 requests | 300 |
+| Endpoint     | Per 15 min   | Per App |
+| ------------ | ------------ | ------- |
+| Tweet search | 60 requests  | 60      |
+| Tweet lookup | 300 requests | 300     |
+| User lookup  | 300 requests | 300     |
+| Tweet counts | 300 requests | 300     |
 
 #### Query Building
 
 Twitter search supports powerful query operators:
 
-| Operator | Example | Description |
-|----------|---------|-------------|
-| Keyword | `electric vehicles` | Posts containing these words |
-| Exact phrase | `"electric vehicles"` | Posts containing exact phrase |
-| Hashtag | `#EV` | Posts with this hashtag |
-| From user | `from:elonmusk` | Posts by this user |
-| Mention | `@Tesla` | Posts mentioning this user |
-| Exclude | `-is:retweet` | Exclude retweets |
-| Language | `lang:en` | English tweets only |
-| Has media | `has:images` | Only posts with images |
-| Has links | `has:links` | Only posts with links |
-| Min likes | `min_retweets:100` | Min 100 retweets |
-| AND | `AI AND robotics` | Both terms |
-| OR | `AI OR "machine learning"` | Either term |
+| Operator     | Example                    | Description                   |
+| ------------ | -------------------------- | ----------------------------- |
+| Keyword      | `electric vehicles`        | Posts containing these words  |
+| Exact phrase | `"electric vehicles"`      | Posts containing exact phrase |
+| Hashtag      | `#EV`                      | Posts with this hashtag       |
+| From user    | `from:elonmusk`            | Posts by this user            |
+| Mention      | `@Tesla`                   | Posts mentioning this user    |
+| Exclude      | `-is:retweet`              | Exclude retweets              |
+| Language     | `lang:en`                  | English tweets only           |
+| Has media    | `has:images`               | Only posts with images        |
+| Has links    | `has:links`                | Only posts with links         |
+| Min likes    | `min_retweets:100`         | Min 100 retweets              |
+| AND          | `AI AND robotics`          | Both terms                    |
+| OR           | `AI OR "machine learning"` | Either term                   |
 
 #### Tweepy Implementation
 
@@ -315,12 +315,12 @@ for tweet in response.data:
 
 ### 2.4 Alternative: SocialData.tools
 
-| Detail | Info |
-|--------|------|
-| **Website** | https://socialdata.tools/ |
+| Detail       | Info                                   |
+| ------------ | -------------------------------------- |
+| **Website**  | https://socialdata.tools/              |
 | **API Docs** | https://socialdata.tools/documentation |
-| **Pricing** | Pay-per-use: ~$0.0035 per tweet |
-| **Signup** | https://socialdata.tools/signup |
+| **Pricing**  | Pay-per-use: ~$0.0035 per tweet        |
+| **Signup**   | https://socialdata.tools/signup        |
 
 **Pros:** No rate limits like official API, fast, cheap per-tweet pricing  
 **Cons:** Unofficial, could break if X changes things
@@ -349,11 +349,11 @@ async def search_socialdata(keyword: str, max_results: int = 50):
 
 ### 2.5 Alternative: RapidAPI Twitter APIs
 
-| API Name | RapidAPI Link | Free Tier | Paid |
-|----------|--------------|-----------|------|
+| API Name                     | RapidAPI Link                       | Free Tier | Paid    |
+| ---------------------------- | ----------------------------------- | --------- | ------- |
 | Twitter API v2 (by RapidAPI) | https://rapidapi.com/search/twitter | 50 req/mo | $10+/mo |
-| Twitter Scraper API | Search RapidAPI | Varies | Varies |
-| Twitter Search API | Search RapidAPI | Varies | Varies |
+| Twitter Scraper API          | Search RapidAPI                     | Varies    | Varies  |
+| Twitter Search API           | Search RapidAPI                     | Varies    | Varies  |
 
 > ⚠️ Quality varies significantly. Check ratings and recent reviews before using.
 
@@ -363,37 +363,37 @@ async def search_socialdata(keyword: str, max_results: int = 50):
 
 Every tweet we collect contains these data points:
 
-| Category | Data Point | Available Via Apify | Available Via Official API |
-|----------|-----------|-------|--------------|
-| **Content** | Full tweet text | ✅ | ✅ |
-| | Media URLs (images/videos) | ✅ | ✅ |
-| | Tweet URL | ✅ | ✅ |
-| | Tweet type (original/retweet/reply/quote) | ✅ | ✅ |
-| | Language | ✅ | ✅ |
-| | Hashtags list | ✅ | ✅ |
-| | @Mentions list | ✅ | ✅ |
-| | Embedded URLs | ✅ | ✅ |
-| **Engagement** | Like count | ✅ | ✅ |
-| | Retweet count | ✅ | ✅ |
-| | Reply count | ✅ | ✅ |
-| | View/impression count | ✅ | ✅ (Pro+) |
-| | Quote count | ✅ | ✅ |
-| | Bookmark count | ✅ | ❌ |
-| **Author** | Username (handle) | ✅ | ✅ |
-| | Display name | ✅ | ✅ |
-| | Follower count | ✅ | ✅ |
-| | Following count | ✅ | ✅ |
-| | Verified status | ✅ | ✅ |
-| | Profile image URL | ✅ | ✅ |
-| | Bio text | ✅ | ✅ |
-| | Location (profile) | ✅ | ✅ |
-| | Total tweets count | ✅ | ✅ |
-| **Metadata** | Tweet ID | ✅ | ✅ |
-| | Created timestamp | ✅ | ✅ |
-| | Conversation ID | ✅ | ✅ |
-| | In reply to tweet ID | ✅ | ✅ |
-| | Geo/place data | ✅ | ✅ |
-| | Source app label | ❌ | ✅ |
+| Category       | Data Point                                | Available Via Apify | Available Via Official API |
+| -------------- | ----------------------------------------- | ------------------- | -------------------------- |
+| **Content**    | Full tweet text                           | ✅                  | ✅                         |
+|                | Media URLs (images/videos)                | ✅                  | ✅                         |
+|                | Tweet URL                                 | ✅                  | ✅                         |
+|                | Tweet type (original/retweet/reply/quote) | ✅                  | ✅                         |
+|                | Language                                  | ✅                  | ✅                         |
+|                | Hashtags list                             | ✅                  | ✅                         |
+|                | @Mentions list                            | ✅                  | ✅                         |
+|                | Embedded URLs                             | ✅                  | ✅                         |
+| **Engagement** | Like count                                | ✅                  | ✅                         |
+|                | Retweet count                             | ✅                  | ✅                         |
+|                | Reply count                               | ✅                  | ✅                         |
+|                | View/impression count                     | ✅                  | ✅ (Pro+)                  |
+|                | Quote count                               | ✅                  | ✅                         |
+|                | Bookmark count                            | ✅                  | ❌                         |
+| **Author**     | Username (handle)                         | ✅                  | ✅                         |
+|                | Display name                              | ✅                  | ✅                         |
+|                | Follower count                            | ✅                  | ✅                         |
+|                | Following count                           | ✅                  | ✅                         |
+|                | Verified status                           | ✅                  | ✅                         |
+|                | Profile image URL                         | ✅                  | ✅                         |
+|                | Bio text                                  | ✅                  | ✅                         |
+|                | Location (profile)                        | ✅                  | ✅                         |
+|                | Total tweets count                        | ✅                  | ✅                         |
+| **Metadata**   | Tweet ID                                  | ✅                  | ✅                         |
+|                | Created timestamp                         | ✅                  | ✅                         |
+|                | Conversation ID                           | ✅                  | ✅                         |
+|                | In reply to tweet ID                      | ✅                  | ✅                         |
+|                | Geo/place data                            | ✅                  | ✅                         |
+|                | Source app label                          | ❌                  | ✅                         |
 
 ---
 
@@ -474,14 +474,14 @@ User Timeframe: 2026-03-01 → 2026-03-06
 
 #### Apify Free Tier Limits
 
-| Resource | Limit | Impact |
-|----------|-------|--------|
-| Monthly credits | $5 worth | ~500-2,500 tweets/month |
-| Concurrent runs | 1 | Must wait for previous run to finish |
-| Memory per run | 128 MB | Enough for 500-tweet runs |
-| Dataset storage | 5 GB/month | ~100,000+ tweet records |
-| Retention | 7 days (datasets) | Download or export before expiry |
-| Scheduled runs | Unlimited | Can automate daily collection |
+| Resource        | Limit             | Impact                               |
+| --------------- | ----------------- | ------------------------------------ |
+| Monthly credits | $5 worth          | ~500-2,500 tweets/month              |
+| Concurrent runs | 1                 | Must wait for previous run to finish |
+| Memory per run  | 128 MB            | Enough for 500-tweet runs            |
+| Dataset storage | 5 GB/month        | ~100,000+ tweet records              |
+| Retention       | 7 days (datasets) | Download or export before expiry     |
+| Scheduled runs  | Unlimited         | Can automate daily collection        |
 
 #### Handling Rate Limits
 
@@ -519,16 +519,16 @@ async def collect_with_retry(client, actor_id, run_input):
 
 ### 3.1 All Available Options
 
-| # | Option | How It Works | Monthly Cost | API Key | Reliability | Legal Risk | Hashtag Search | Setup Time |
-|---|--------|-------------|-------------|---------|-------------|------------|----------------|------------|
-| 1 | **Apify Instagram Hashtag Scraper** | Managed cloud scraper | $0 (free: $5 credits/mo) to $49 | Apify token (free) | ⭐⭐⭐⭐ Good | ⚠️ Low-Medium | ✅ Yes | 15 min |
-| 2 | **Apify Instagram Scraper** (full) | Full IG scraper (profiles, posts, comments) | $0–$49 | Same Apify token | ⭐⭐⭐⭐ Good | ⚠️ Low-Medium | ✅ Yes | 15 min |
-| 3 | **Official Instagram Graph API** | Meta's official API via Business Suite | $0 | Meta App ID + Secret | ⭐⭐⭐⭐⭐ Best | ✅ None | ⚠️ Limited (own accounts only) | 1-2 hours |
-| 4 | **Instaloader** (Python library) | Open-source Python scraper | $0 | None (but needs IG account login) | ⭐⭐ Risky | ⚠️ High (account ban risk) | ✅ Yes | 30 min |
-| 5 | **RapidAPI Instagram APIs** | Third-party API wrappers | $0–$30/mo | RapidAPI key | ⭐⭐⭐ Variable | ⚠️ Medium | ✅ Varies | 20 min |
-| 6 | **Bright Data Instagram Dataset** | Pre-collected datasets | $500+/mo | Bright Data account | ⭐⭐⭐⭐⭐ Best | ⚠️ Medium | ✅ Yes | 1 hour |
-| 7 | **Phantombuster Instagram** | Automation tool | $69–$439/mo | Phantombuster account | ⭐⭐⭐ Good | ⚠️ Medium | ✅ Yes | 30 min |
-| 8 | **Selenium/Playwright self-scrape** | Build your own IG scraper | $0 (dev time) | IG account login | ⭐ Poor | ⚠️ Very High | ✅ Manual | 3-7 days |
+| #   | Option                              | How It Works                                | Monthly Cost                    | API Key                           | Reliability     | Legal Risk                 | Hashtag Search                 | Setup Time |
+| --- | ----------------------------------- | ------------------------------------------- | ------------------------------- | --------------------------------- | --------------- | -------------------------- | ------------------------------ | ---------- |
+| 1   | **Apify Instagram Hashtag Scraper** | Managed cloud scraper                       | $0 (free: $5 credits/mo) to $49 | Apify token (free)                | ⭐⭐⭐⭐ Good   | ⚠️ Low-Medium              | ✅ Yes                         | 15 min     |
+| 2   | **Apify Instagram Scraper** (full)  | Full IG scraper (profiles, posts, comments) | $0–$49                          | Same Apify token                  | ⭐⭐⭐⭐ Good   | ⚠️ Low-Medium              | ✅ Yes                         | 15 min     |
+| 3   | **Official Instagram Graph API**    | Meta's official API via Business Suite      | $0                              | Meta App ID + Secret              | ⭐⭐⭐⭐⭐ Best | ✅ None                    | ⚠️ Limited (own accounts only) | 1-2 hours  |
+| 4   | **Instaloader** (Python library)    | Open-source Python scraper                  | $0                              | None (but needs IG account login) | ⭐⭐ Risky      | ⚠️ High (account ban risk) | ✅ Yes                         | 30 min     |
+| 5   | **RapidAPI Instagram APIs**         | Third-party API wrappers                    | $0–$30/mo                       | RapidAPI key                      | ⭐⭐⭐ Variable | ⚠️ Medium                  | ✅ Varies                      | 20 min     |
+| 6   | **Bright Data Instagram Dataset**   | Pre-collected datasets                      | $500+/mo                        | Bright Data account               | ⭐⭐⭐⭐⭐ Best | ⚠️ Medium                  | ✅ Yes                         | 1 hour     |
+| 7   | **Phantombuster Instagram**         | Automation tool                             | $69–$439/mo                     | Phantombuster account             | ⭐⭐⭐ Good     | ⚠️ Medium                  | ✅ Yes                         | 30 min     |
+| 8   | **Selenium/Playwright self-scrape** | Build your own IG scraper                   | $0 (dev time)                   | IG account login                  | ⭐ Poor         | ⚠️ Very High               | ✅ Manual                      | 3-7 days   |
 
 ### 3.2 Recommended Option: Apify Instagram Hashtag Scraper
 
@@ -542,14 +542,14 @@ async def collect_with_retry(client, actor_id, run_input):
 
 #### Apify Instagram Actor Details
 
-| Detail | Info |
-|--------|------|
-| **Actor Name** | Instagram Hashtag Scraper |
-| **Actor URL** | https://apify.com/apify/instagram-hashtag-scraper |
-| **Actor ID** | `apify/instagram-hashtag-scraper` |
+| Detail                | Info                                                                         |
+| --------------------- | ---------------------------------------------------------------------------- |
+| **Actor Name**        | Instagram Hashtag Scraper                                                    |
+| **Actor URL**         | https://apify.com/apify/instagram-hashtag-scraper                            |
+| **Actor ID**          | `apify/instagram-hashtag-scraper`                                            |
 | **Alternative Actor** | Instagram Scraper (more features): https://apify.com/apify/instagram-scraper |
-| **Comment Scraper** | https://apify.com/apify/instagram-comment-scraper |
-| **Profile Scraper** | https://apify.com/apify/instagram-profile-scraper |
+| **Comment Scraper**   | https://apify.com/apify/instagram-comment-scraper                            |
+| **Profile Scraper**   | https://apify.com/apify/instagram-profile-scraper                            |
 
 #### How Keywords Map to Hashtags
 
@@ -577,39 +577,39 @@ Converted to: #electriccars
 
 ```json
 {
-    "hashtags": ["artificialintelligence", "machinelearning", "AI"],
-    "resultsLimit": 50,
-    "resultsType": "posts"
+  "hashtags": ["artificialintelligence", "machinelearning", "AI"],
+  "resultsLimit": 50,
+  "resultsType": "posts"
 }
 ```
 
 #### Actor Output Fields
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `id` | string | Instagram post ID |
-| `shortCode` | string | Instagram short code (used in URL) |
-| `url` | string | Full post URL (`https://www.instagram.com/p/ABC123/`) |
-| `caption` | string | Post caption/text |
-| `commentsCount` | integer | Number of comments |
-| `likesCount` | integer | Number of likes |
-| `videoViewCount` | integer | Video view count (for videos/reels) |
-| `type` | string | `"Image"`, `"Video"`, `"Sidecar"` (carousel) |
-| `timestamp` | integer | Unix timestamp of post creation |
-| `displayUrl` | string | Image/thumbnail URL |
-| `videoUrl` | string | Video URL (if video) |
-| `hashtags` | array | List of hashtags in caption |
-| `mentions` | array | List of @mentions in caption |
-| `ownerUsername` | string | Author's username |
-| `ownerFullName` | string | Author's display name |
-| `ownerId` | string | Author's Instagram user ID |
-| `ownerProfilePicUrl` | string | Author's avatar URL |
-| `ownerFollowerCount` | integer | Author's follower count (when available) |
-| `isSponsored` | boolean | Whether the post is sponsored/ad |
-| `locationName` | string | Tagged location name |
-| `locationId` | string | Tagged location ID |
-| `alt` | string | Alt text for the image |
-| `childPosts` | array | Carousel slide data (for Sidecar type) |
+| Field                | Type    | Description                                           |
+| -------------------- | ------- | ----------------------------------------------------- |
+| `id`                 | string  | Instagram post ID                                     |
+| `shortCode`          | string  | Instagram short code (used in URL)                    |
+| `url`                | string  | Full post URL (`https://www.instagram.com/p/ABC123/`) |
+| `caption`            | string  | Post caption/text                                     |
+| `commentsCount`      | integer | Number of comments                                    |
+| `likesCount`         | integer | Number of likes                                       |
+| `videoViewCount`     | integer | Video view count (for videos/reels)                   |
+| `type`               | string  | `"Image"`, `"Video"`, `"Sidecar"` (carousel)          |
+| `timestamp`          | integer | Unix timestamp of post creation                       |
+| `displayUrl`         | string  | Image/thumbnail URL                                   |
+| `videoUrl`           | string  | Video URL (if video)                                  |
+| `hashtags`           | array   | List of hashtags in caption                           |
+| `mentions`           | array   | List of @mentions in caption                          |
+| `ownerUsername`      | string  | Author's username                                     |
+| `ownerFullName`      | string  | Author's display name                                 |
+| `ownerId`            | string  | Author's Instagram user ID                            |
+| `ownerProfilePicUrl` | string  | Author's avatar URL                                   |
+| `ownerFollowerCount` | integer | Author's follower count (when available)              |
+| `isSponsored`        | boolean | Whether the post is sponsored/ad                      |
+| `locationName`       | string  | Tagged location name                                  |
+| `locationId`         | string  | Tagged location ID                                    |
+| `alt`                | string  | Alt text for the image                                |
+| `childPosts`         | array   | Carousel slide data (for Sidecar type)                |
 
 #### Python Implementation
 
@@ -632,7 +632,7 @@ for item in client.dataset(run["defaultDatasetId"]).iterate_items():
     from datetime import datetime
     timestamp = item.get("timestamp", 0)
     post_date = datetime.fromtimestamp(timestamp)
-    
+
     print(f"Post: {item.get('caption', '')[:100]}")
     print(f"Author: @{item.get('ownerUsername', '')}")
     print(f"Likes: {item.get('likesCount', 0)}, Comments: {item.get('commentsCount', 0)}")
@@ -645,22 +645,22 @@ for item in client.dataset(run["defaultDatasetId"]).iterate_items():
 
 ### 3.3 Alternative: Official Instagram Graph API
 
-| Detail | Info |
-|--------|------|
-| **Developer Portal** | https://developers.facebook.com/ |
-| **IG Graph API Docs** | https://developers.facebook.com/docs/instagram-platform/instagram-graph-api |
-| **Hashtag Search** | https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/hashtag-search |
+| Detail                 | Info                                                                                           |
+| ---------------------- | ---------------------------------------------------------------------------------------------- |
+| **Developer Portal**   | https://developers.facebook.com/                                                               |
+| **IG Graph API Docs**  | https://developers.facebook.com/docs/instagram-platform/instagram-graph-api                    |
+| **Hashtag Search**     | https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/hashtag-search     |
 | **Business Discovery** | https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/business-discovery |
 
 #### What You CAN Do
 
-| Capability | Access | Limitation |
-|------------|--------|------------|
-| Search by hashtag (top/recent media) | ✅ Available | Max 30 unique hashtags per 7-day rolling window |
-| View post details (likes, comments) | ✅ Available | Only for the hashtag search results |
-| Business Discovery (competitor profiles) | ✅ Available | Public profile data only |
-| Your own account insights | ✅ Available | Impressions, reach, followers |
-| Other users' private data | ❌ Not available | Never accessible |
+| Capability                               | Access           | Limitation                                      |
+| ---------------------------------------- | ---------------- | ----------------------------------------------- |
+| Search by hashtag (top/recent media)     | ✅ Available     | Max 30 unique hashtags per 7-day rolling window |
+| View post details (likes, comments)      | ✅ Available     | Only for the hashtag search results             |
+| Business Discovery (competitor profiles) | ✅ Available     | Public profile data only                        |
+| Your own account insights                | ✅ Available     | Impressions, reach, followers                   |
+| Other users' private data                | ❌ Not available | Never accessible                                |
 
 #### What You CANNOT Do
 
@@ -687,12 +687,12 @@ for item in client.dataset(run["defaultDatasetId"]).iterate_items():
 
 ### 3.4 Alternative: Instaloader (Python Library)
 
-| Detail | Info |
-|--------|------|
-| **Repository** | https://github.com/instaloader/instaloader |
-| **Documentation** | https://instaloader.github.io/ |
-| **Install** | `pip install instaloader` |
-| **Cost** | Free (open-source) |
+| Detail            | Info                                       |
+| ----------------- | ------------------------------------------ |
+| **Repository**    | https://github.com/instaloader/instaloader |
+| **Documentation** | https://instaloader.github.io/             |
+| **Install**       | `pip install instaloader`                  |
+| **Cost**          | Free (open-source)                         |
 
 #### How It Works
 
@@ -715,13 +715,13 @@ for post in hashtag.get_top_posts():
 
 #### ⚠️ Risks
 
-| Risk | Severity | Description |
-|------|----------|-------------|
-| Account ban | 🔴 High | Instagram detects scraping and bans the logged-in account |
-| IP block | 🔴 High | Your server IP gets blocked |
-| CAPTCHA challenges | 🟡 Medium | Frequent CAPTCHA prompts |
-| Rate limiting | 🟡 Medium | Instagram limits requests aggressively |
-| ToS violation | 🟡 Medium | Violates Instagram Terms of Service |
+| Risk               | Severity  | Description                                               |
+| ------------------ | --------- | --------------------------------------------------------- |
+| Account ban        | 🔴 High   | Instagram detects scraping and bans the logged-in account |
+| IP block           | 🔴 High   | Your server IP gets blocked                               |
+| CAPTCHA challenges | 🟡 Medium | Frequent CAPTCHA prompts                                  |
+| Rate limiting      | 🟡 Medium | Instagram limits requests aggressively                    |
+| ToS violation      | 🟡 Medium | Violates Instagram Terms of Service                       |
 
 #### Verdict for MVP
 
@@ -731,11 +731,11 @@ for post in hashtag.get_top_posts():
 
 ### 3.5 Alternative: RapidAPI Instagram APIs
 
-| API Name | Link | Free Tier | Paid |
-|----------|------|-----------|------|
-| Instagram Scraper API | https://rapidapi.com/search/instagram | Varies | $10–$50/mo |
-| Instagram Data API | Search RapidAPI marketplace | Varies | Varies |
-| Instagram Bulk Profile Scraper | Search RapidAPI marketplace | Varies | Varies |
+| API Name                       | Link                                  | Free Tier | Paid       |
+| ------------------------------ | ------------------------------------- | --------- | ---------- |
+| Instagram Scraper API          | https://rapidapi.com/search/instagram | Varies    | $10–$50/mo |
+| Instagram Data API             | Search RapidAPI marketplace           | Varies    | Varies     |
+| Instagram Bulk Profile Scraper | Search RapidAPI marketplace           | Varies    | Varies     |
 
 > Check individual API ratings and recent reviews. Quality varies significantly.
 
@@ -743,34 +743,34 @@ for post in hashtag.get_top_posts():
 
 ### 3.6 Instagram Data Points Available
 
-| Category | Data Point | Via Apify | Via Official API |
-|----------|-----------|-----------|------------------|
-| **Content** | Caption text | ✅ | ✅ |
-| | Media URL (image) | ✅ | ✅ |
-| | Video URL | ✅ | ✅ |
-| | Post URL | ✅ | ✅ |
-| | Post type (Image/Video/Carousel) | ✅ | ✅ |
-| | Alt text | ✅ | ✅ |
-| | Carousel slides | ✅ | ✅ |
-| | Hashtags list | ✅ | ✅ (from caption parsing) |
-| | @Mentions list | ✅ | ✅ (from caption parsing) |
-| **Engagement** | Like count | ✅ | ✅ |
-| | Comment count | ✅ | ✅ |
-| | Video view count | ✅ | ✅ |
-| | Save count | ❌ | ✅ (own content only) |
-| | Share count | ❌ | ❌ (never available) |
-| **Author** | Username | ✅ | ✅ |
-| | Display name | ✅ | ✅ (Business Discovery) |
-| | Follower count | ✅ (sometimes) | ✅ (Business Discovery) |
-| | Profile image URL | ✅ | ✅ |
-| | Is verified | ✅ (sometimes) | ✅ |
-| | Bio | ❌ (hashtag scraper) | ✅ (Business Discovery) |
-| **Metadata** | Post ID | ✅ | ✅ |
-| | Short code | ✅ | ✅ |
-| | Timestamp | ✅ | ✅ |
-| | Location name | ✅ | ✅ |
-| | Location ID | ✅ | ✅ |
-| | Is sponsored/ad | ✅ | ❌ |
+| Category       | Data Point                       | Via Apify            | Via Official API          |
+| -------------- | -------------------------------- | -------------------- | ------------------------- |
+| **Content**    | Caption text                     | ✅                   | ✅                        |
+|                | Media URL (image)                | ✅                   | ✅                        |
+|                | Video URL                        | ✅                   | ✅                        |
+|                | Post URL                         | ✅                   | ✅                        |
+|                | Post type (Image/Video/Carousel) | ✅                   | ✅                        |
+|                | Alt text                         | ✅                   | ✅                        |
+|                | Carousel slides                  | ✅                   | ✅                        |
+|                | Hashtags list                    | ✅                   | ✅ (from caption parsing) |
+|                | @Mentions list                   | ✅                   | ✅ (from caption parsing) |
+| **Engagement** | Like count                       | ✅                   | ✅                        |
+|                | Comment count                    | ✅                   | ✅                        |
+|                | Video view count                 | ✅                   | ✅                        |
+|                | Save count                       | ❌                   | ✅ (own content only)     |
+|                | Share count                      | ❌                   | ❌ (never available)      |
+| **Author**     | Username                         | ✅                   | ✅                        |
+|                | Display name                     | ✅                   | ✅ (Business Discovery)   |
+|                | Follower count                   | ✅ (sometimes)       | ✅ (Business Discovery)   |
+|                | Profile image URL                | ✅                   | ✅                        |
+|                | Is verified                      | ✅ (sometimes)       | ✅                        |
+|                | Bio                              | ❌ (hashtag scraper) | ✅ (Business Discovery)   |
+| **Metadata**   | Post ID                          | ✅                   | ✅                        |
+|                | Short code                       | ✅                   | ✅                        |
+|                | Timestamp                        | ✅                   | ✅                        |
+|                | Location name                    | ✅                   | ✅                        |
+|                | Location ID                      | ✅                   | ✅                        |
+|                | Is sponsored/ad                  | ✅                   | ❌                        |
 
 ---
 
@@ -793,13 +793,13 @@ Step 7: Store in database
 
 #### Apify Limits (same as Twitter — shared account)
 
-| Resource | Free Tier |
-|----------|-----------|
-| Monthly credits | $5 combined (shared with Twitter) |
-| Typical cost per 50 posts | ~$0.05–$0.20 |
-| Estimated posts/month | ~1,000–5,000 |
-| Concurrent runs | 1 |
-| Memory per run | 128 MB |
+| Resource                  | Free Tier                         |
+| ------------------------- | --------------------------------- |
+| Monthly credits           | $5 combined (shared with Twitter) |
+| Typical cost per 50 posts | ~$0.05–$0.20                      |
+| Estimated posts/month     | ~1,000–5,000                      |
+| Concurrent runs           | 1                                 |
+| Memory per run            | 128 MB                            |
 
 #### Tips for Efficient Usage
 
@@ -829,72 +829,72 @@ No single API does both. We combine search APIs (to find URLs) with extraction l
 
 ### 4.2 All Available Options — Search Engines
 
-| # | Option | How It Works | Monthly Cost | API Key | Rate Limit | Timeframe Filter | Quality |
-|---|--------|-------------|-------------|---------|------------|------------------|---------|
-| 1 | **DuckDuckGo (duckduckgo-search)** | Python lib queries DDG directly | ✅ $0 | ❌ None needed | ~20-30 req/min (be respectful) | ✅ `timelimit` param | ⭐⭐⭐⭐ Good |
-| 2 | **Google Custom Search API** | Official Google search API | $0 (100/day free) then $5/1K | ✅ Google API key + CSE ID | 100 queries/day free | ✅ `dateRestrict` param | ⭐⭐⭐⭐⭐ Best |
-| 3 | **Bing Web Search API** | Microsoft Cognitive Services | $0 (1,000/mo free) then $3/1K | ✅ Azure key | 3 req/sec, 1K/mo free | ✅ `freshness` param | ⭐⭐⭐⭐ Good |
-| 4 | **SerpAPI** | Scrapes Google/Bing/DDG results | $50/mo (5,000 searches) | ✅ SerpAPI key | Plan-based | ✅ `tbs` date params | ⭐⭐⭐⭐⭐ Best |
-| 5 | **Brave Search API** | Brave's own search index | $0 (2,000/mo free) then $3/1K | ✅ Brave API key | 1 req/sec, 2K/mo free | ✅ `freshness` param | ⭐⭐⭐⭐ Good |
-| 6 | **Serper.dev** | Google SERP scraper API | $0 (2,500 free) then $50/mo | ✅ Serper API key | Plan-based | ✅ `tbs` date params | ⭐⭐⭐⭐ Good |
-| 7 | **You.com API** | AI-powered search | $0 (limited) | ✅ You.com key | Plan-based | ✅ `recency` param | ⭐⭐⭐ |
-| 8 | **Programmable Search Engine (Google)** | Google site-specific search | $0 (100/day) | ✅ Same as Google CSE | Same as Google CSE | ✅ Same | ⭐⭐⭐⭐ |
+| #   | Option                                  | How It Works                    | Monthly Cost                  | API Key                    | Rate Limit                     | Timeframe Filter        | Quality         |
+| --- | --------------------------------------- | ------------------------------- | ----------------------------- | -------------------------- | ------------------------------ | ----------------------- | --------------- |
+| 1   | **DuckDuckGo (duckduckgo-search)**      | Python lib queries DDG directly | ✅ $0                         | ❌ None needed             | ~20-30 req/min (be respectful) | ✅ `timelimit` param    | ⭐⭐⭐⭐ Good   |
+| 2   | **Google Custom Search API**            | Official Google search API      | $0 (100/day free) then $5/1K  | ✅ Google API key + CSE ID | 100 queries/day free           | ✅ `dateRestrict` param | ⭐⭐⭐⭐⭐ Best |
+| 3   | **Bing Web Search API**                 | Microsoft Cognitive Services    | $0 (1,000/mo free) then $3/1K | ✅ Azure key               | 3 req/sec, 1K/mo free          | ✅ `freshness` param    | ⭐⭐⭐⭐ Good   |
+| 4   | **SerpAPI**                             | Scrapes Google/Bing/DDG results | $50/mo (5,000 searches)       | ✅ SerpAPI key             | Plan-based                     | ✅ `tbs` date params    | ⭐⭐⭐⭐⭐ Best |
+| 5   | **Brave Search API**                    | Brave's own search index        | $0 (2,000/mo free) then $3/1K | ✅ Brave API key           | 1 req/sec, 2K/mo free          | ✅ `freshness` param    | ⭐⭐⭐⭐ Good   |
+| 6   | **Serper.dev**                          | Google SERP scraper API         | $0 (2,500 free) then $50/mo   | ✅ Serper API key          | Plan-based                     | ✅ `tbs` date params    | ⭐⭐⭐⭐ Good   |
+| 7   | **You.com API**                         | AI-powered search               | $0 (limited)                  | ✅ You.com key             | Plan-based                     | ✅ `recency` param      | ⭐⭐⭐          |
+| 8   | **Programmable Search Engine (Google)** | Google site-specific search     | $0 (100/day)                  | ✅ Same as Google CSE      | Same as Google CSE             | ✅ Same                 | ⭐⭐⭐⭐        |
 
 #### Detailed Comparison: DuckDuckGo vs Google CSE
 
-| Feature | DuckDuckGo (`duckduckgo-search`) | Google Custom Search API |
-|---------|--------------------------------|------------------------|
-| **Cost** | ✅ 100% free | 100 free/day, $5/1K after |
-| **API key** | ✅ Not needed | Required (free to create) |
-| **Setup time** | 1 minute (`pip install`) | 15 minutes (create API key + CSE) |
-| **Results quality** | Good (uses Bing index) | Best (Google index) |
-| **Result count** | Up to ~50-100 per search | Up to 100 per search (10 pages × 10) |
-| **Date filtering** | ✅ `d`, `w`, `m`, `y` (day/week/month/year) | ✅ `d[N]`, `w[N]`, `m[N]` (exact day count) |
-| **News search** | ✅ Separate `ddgs.news()` method | ❌ Mixed with web results |
-| **Snippet text** | ~200 chars | ~200 chars |
-| **Full article text** | ❌ (need Trafilatura) | ❌ (need Trafilatura) |
-| **Pagination** | Limited | ✅ `start` param |
-| **Docs** | https://github.com/deedy5/duckduckgo_search | https://developers.google.com/custom-search/v1 |
+| Feature               | DuckDuckGo (`duckduckgo-search`)            | Google Custom Search API                       |
+| --------------------- | ------------------------------------------- | ---------------------------------------------- |
+| **Cost**              | ✅ 100% free                                | 100 free/day, $5/1K after                      |
+| **API key**           | ✅ Not needed                               | Required (free to create)                      |
+| **Setup time**        | 1 minute (`pip install`)                    | 15 minutes (create API key + CSE)              |
+| **Results quality**   | Good (uses Bing index)                      | Best (Google index)                            |
+| **Result count**      | Up to ~50-100 per search                    | Up to 100 per search (10 pages × 10)           |
+| **Date filtering**    | ✅ `d`, `w`, `m`, `y` (day/week/month/year) | ✅ `d[N]`, `w[N]`, `m[N]` (exact day count)    |
+| **News search**       | ✅ Separate `ddgs.news()` method            | ❌ Mixed with web results                      |
+| **Snippet text**      | ~200 chars                                  | ~200 chars                                     |
+| **Full article text** | ❌ (need Trafilatura)                       | ❌ (need Trafilatura)                          |
+| **Pagination**        | Limited                                     | ✅ `start` param                               |
+| **Docs**              | https://github.com/deedy5/duckduckgo_search | https://developers.google.com/custom-search/v1 |
 
 ---
 
 ### 4.3 All Available Options — News APIs
 
-| # | Option | Coverage | Monthly Cost | API Key | Date Filter | Articles/Request |
-|---|--------|---------|-------------|---------|-------------|-----------------|
-| 1 | **NewsAPI.org** | 150,000+ sources worldwide | $0 (100 req/day) to $449/mo | ✅ Free key | ✅ `from`/`to` dates | Up to 100 |
-| 2 | **GNews API** | Google News sources | $0 (100 req/day) to $84/mo | ✅ Free key | ✅ `from`/`to` dates | Up to 100 |
-| 3 | **Bing News Search API** | Bing News index | $0 (1,000/mo) to $3/1K | ✅ Azure key | ✅ `freshness` param | Up to 100 |
-| 4 | **Google News RSS** | Google News | ✅ $0 | ❌ None | ❌ Limited | ~20-30 per feed |
-| 5 | **Mediastack** | 7,500+ sources | $0 (500 req/mo) to $50/mo | ✅ Free key | ✅ `date` param | Up to 100 |
-| 6 | **Currents API** | News aggregator | ✅ $0 (600 req/day) | ✅ Free key | ✅ `start_date`/`end_date` | Up to 200 |
-| 7 | **The News API** | 100K+ sources | $0 (100 req/day) to $100/mo | ✅ Free key | ✅ `published_after/before` | Up to 100 |
-| 8 | **Event Registry** | 300K+ sources, 40 languages | $0 (limited) to $100/mo | ✅ Free key | ✅ `dateStart`/`dateEnd` | Up to 100 |
+| #   | Option                   | Coverage                    | Monthly Cost                | API Key      | Date Filter                 | Articles/Request |
+| --- | ------------------------ | --------------------------- | --------------------------- | ------------ | --------------------------- | ---------------- |
+| 1   | **NewsAPI.org**          | 150,000+ sources worldwide  | $0 (100 req/day) to $449/mo | ✅ Free key  | ✅ `from`/`to` dates        | Up to 100        |
+| 2   | **GNews API**            | Google News sources         | $0 (100 req/day) to $84/mo  | ✅ Free key  | ✅ `from`/`to` dates        | Up to 100        |
+| 3   | **Bing News Search API** | Bing News index             | $0 (1,000/mo) to $3/1K      | ✅ Azure key | ✅ `freshness` param        | Up to 100        |
+| 4   | **Google News RSS**      | Google News                 | ✅ $0                       | ❌ None      | ❌ Limited                  | ~20-30 per feed  |
+| 5   | **Mediastack**           | 7,500+ sources              | $0 (500 req/mo) to $50/mo   | ✅ Free key  | ✅ `date` param             | Up to 100        |
+| 6   | **Currents API**         | News aggregator             | ✅ $0 (600 req/day)         | ✅ Free key  | ✅ `start_date`/`end_date`  | Up to 200        |
+| 7   | **The News API**         | 100K+ sources               | $0 (100 req/day) to $100/mo | ✅ Free key  | ✅ `published_after/before` | Up to 100        |
+| 8   | **Event Registry**       | 300K+ sources, 40 languages | $0 (limited) to $100/mo     | ✅ Free key  | ✅ `dateStart`/`dateEnd`    | Up to 100        |
 
 #### NewsAPI.org Detailed Info
 
-| Detail | Info |
-|--------|------|
-| **Website** | https://newsapi.org/ |
-| **Documentation** | https://newsapi.org/docs |
-| **Signup (free key)** | https://newsapi.org/register |
-| **Pricing** | https://newsapi.org/pricing |
-| **Supported languages** | 14 languages |
-| **Sources list** | https://newsapi.org/sources |
+| Detail                  | Info                         |
+| ----------------------- | ---------------------------- |
+| **Website**             | https://newsapi.org/         |
+| **Documentation**       | https://newsapi.org/docs     |
+| **Signup (free key)**   | https://newsapi.org/register |
+| **Pricing**             | https://newsapi.org/pricing  |
+| **Supported languages** | 14 languages                 |
+| **Sources list**        | https://newsapi.org/sources  |
 
-| Plan | Cost | Requests/Day | Historical | Features |
-|------|------|-------------|-----------|----------|
-| Developer | $0 | 100 | 30 days | 100 results/request, delayed, CORS blocked |
-| Business | $449/mo | 1,000 | Unlimited | Full content, no delay, CORS OK |
-| Enterprise | Custom | Custom | Unlimited | SLA, custom feeds |
+| Plan       | Cost    | Requests/Day | Historical | Features                                   |
+| ---------- | ------- | ------------ | ---------- | ------------------------------------------ |
+| Developer  | $0      | 100          | 30 days    | 100 results/request, delayed, CORS blocked |
+| Business   | $449/mo | 1,000        | Unlimited  | Full content, no delay, CORS OK            |
+| Enterprise | Custom  | Custom       | Unlimited  | SLA, custom feeds                          |
 
 **Key Endpoints:**
 
-| Endpoint | Description | Key Params |
-|----------|-------------|-----------|
-| `GET /v2/everything` | Search all articles by keyword | `q`, `from`, `to`, `language`, `sortBy`, `pageSize` |
-| `GET /v2/top-headlines` | Current top headlines | `country`, `category`, `q` |
-| `GET /v2/sources` | List available sources | `language`, `country`, `category` |
+| Endpoint                | Description                    | Key Params                                          |
+| ----------------------- | ------------------------------ | --------------------------------------------------- |
+| `GET /v2/everything`    | Search all articles by keyword | `q`, `from`, `to`, `language`, `sortBy`, `pageSize` |
+| `GET /v2/top-headlines` | Current top headlines          | `country`, `category`, `q`                          |
+| `GET /v2/sources`       | List available sources         | `language`, `country`, `category`                   |
 
 ---
 
@@ -902,41 +902,41 @@ No single API does both. We combine search APIs (to find URLs) with extraction l
 
 After finding URLs from search engines, we need to extract the full article text:
 
-| # | Option | Language | Cost | What It Does | Quality | Install |
-|---|--------|----------|------|-------------|---------|---------|
-| 1 | **Trafilatura** | Python | ✅ $0 | Downloads URL → extracts main text, strips ads/nav | ⭐⭐⭐⭐⭐ Best | `pip install trafilatura` |
-| 2 | **BeautifulSoup + Requests** | Python | ✅ $0 | Parse HTML manually | ⭐⭐⭐ Manual work | `pip install beautifulsoup4 requests` |
-| 3 | **newspaper3k** | Python | ✅ $0 | Article extraction (older library) | ⭐⭐⭐ Good | `pip install newspaper3k` |
-| 4 | **Goose3** | Python | ✅ $0 | Article extraction | ⭐⭐⭐ Good | `pip install goose3` |
-| 5 | **readability-lxml** | Python | ✅ $0 | Mozilla Readability port | ⭐⭐⭐⭐ Good | `pip install readability-lxml` |
-| 6 | **Jina Reader API** | HTTP | $0 (rate limited) | Pass any URL → get markdown content | ⭐⭐⭐⭐ Good | HTTP call to `r.jina.ai/{url}` |
-| 7 | **Apify Web Scraper** | Cloud | $0–$49/mo | Configurable cloud-based scraper | ⭐⭐⭐⭐ Good | Apify console |
-| 8 | **Diffbot Article API** | HTTP | $299/mo | AI-powered extraction | ⭐⭐⭐⭐⭐ Best | API call |
+| #   | Option                       | Language | Cost              | What It Does                                       | Quality            | Install                               |
+| --- | ---------------------------- | -------- | ----------------- | -------------------------------------------------- | ------------------ | ------------------------------------- |
+| 1   | **Trafilatura**              | Python   | ✅ $0             | Downloads URL → extracts main text, strips ads/nav | ⭐⭐⭐⭐⭐ Best    | `pip install trafilatura`             |
+| 2   | **BeautifulSoup + Requests** | Python   | ✅ $0             | Parse HTML manually                                | ⭐⭐⭐ Manual work | `pip install beautifulsoup4 requests` |
+| 3   | **newspaper3k**              | Python   | ✅ $0             | Article extraction (older library)                 | ⭐⭐⭐ Good        | `pip install newspaper3k`             |
+| 4   | **Goose3**                   | Python   | ✅ $0             | Article extraction                                 | ⭐⭐⭐ Good        | `pip install goose3`                  |
+| 5   | **readability-lxml**         | Python   | ✅ $0             | Mozilla Readability port                           | ⭐⭐⭐⭐ Good      | `pip install readability-lxml`        |
+| 6   | **Jina Reader API**          | HTTP     | $0 (rate limited) | Pass any URL → get markdown content                | ⭐⭐⭐⭐ Good      | HTTP call to `r.jina.ai/{url}`        |
+| 7   | **Apify Web Scraper**        | Cloud    | $0–$49/mo         | Configurable cloud-based scraper                   | ⭐⭐⭐⭐ Good      | Apify console                         |
+| 8   | **Diffbot Article API**      | HTTP     | $299/mo           | AI-powered extraction                              | ⭐⭐⭐⭐⭐ Best    | API call                              |
 
 #### Trafilatura Deep Dive (Recommended)
 
-| Detail | Info |
-|--------|------|
-| **Repository** | https://github.com/adbar/trafilatura |
-| **Documentation** | https://trafilatura.readthedocs.io/ |
-| **Install** | `pip install trafilatura` |
-| **License** | Apache 2.0 (free for commercial use) |
-| **Performance** | ~0.5–2 seconds per URL |
+| Detail            | Info                                 |
+| ----------------- | ------------------------------------ |
+| **Repository**    | https://github.com/adbar/trafilatura |
+| **Documentation** | https://trafilatura.readthedocs.io/  |
+| **Install**       | `pip install trafilatura`            |
+| **License**       | Apache 2.0 (free for commercial use) |
+| **Performance**   | ~0.5–2 seconds per URL               |
 
 **What Trafilatura extracts:**
 
-| Data | Extracted | How |
-|------|-----------|-----|
-| **Main article text** | ✅ | Removes ads, nav, sidebars, footers, scripts |
-| **Title** | ✅ | From `<title>` or `<h1>` |
-| **Author** | ✅ | From meta tags or byline patterns |
-| **Date** | ✅ | From meta tags, URL patterns, content analysis |
-| **Description** | ✅ | From meta description |
-| **Language** | ✅ | From HTML lang attribute |
-| **URL** | ✅ | Canonical URL |
-| **Categories/tags** | ✅ | From meta tags |
-| **Comments** | Optional | Can include or exclude |
-| **Tables** | Optional | Can include or exclude |
+| Data                  | Extracted | How                                            |
+| --------------------- | --------- | ---------------------------------------------- |
+| **Main article text** | ✅        | Removes ads, nav, sidebars, footers, scripts   |
+| **Title**             | ✅        | From `<title>` or `<h1>`                       |
+| **Author**            | ✅        | From meta tags or byline patterns              |
+| **Date**              | ✅        | From meta tags, URL patterns, content analysis |
+| **Description**       | ✅        | From meta description                          |
+| **Language**          | ✅        | From HTML lang attribute                       |
+| **URL**               | ✅        | Canonical URL                                  |
+| **Categories/tags**   | ✅        | From meta tags                                 |
+| **Comments**          | Optional  | Can include or exclude                         |
+| **Tables**            | Optional  | Can include or exclude                         |
 
 **Usage:**
 
@@ -1038,26 +1038,26 @@ metadata = json.loads(result_json)
 
 ### 4.6 Web Data Points Available
 
-| Category | Data Point | Source | Always Available |
-|----------|-----------|--------|-----------------|
-| **Content** | Full article text (cleaned) | Trafilatura | ✅ Yes |
-| | Article title | Trafilatura / Search snippet | ✅ Yes |
-| | Article description/summary | Trafilatura / Search snippet | ✅ Usually |
-| | Search snippet (200 chars) | DuckDuckGo / Google / NewsAPI | ✅ Yes |
-| | Article URL | All search engines | ✅ Yes |
-| | Image URL (thumbnail) | NewsAPI / Google | Sometimes |
-| **Source** | Domain name | URL parsing | ✅ Yes |
-| | Source/publisher name | NewsAPI / Trafilatura | ✅ Usually |
-| | Source type (news/blog/forum) | Inferred from domain | Sometimes |
-| **Author** | Author name | Trafilatura / NewsAPI | Sometimes |
-| **Dates** | Published date | Trafilatura / NewsAPI / DDG News | ✅ Usually |
-| | Collected date | Our system | ✅ Always |
-| **Metadata** | Language | Trafilatura / HTML lang attr | ✅ Usually |
-| | Country | NewsAPI source / domain | Sometimes |
-| | Category/tags | Trafilatura meta tags | Sometimes |
-| **Engagement** | Like count | ❌ Not available | N/A |
-| | Comment count | ❌ Not available | N/A |
-| | Share count | ❌ Not available | N/A |
+| Category       | Data Point                    | Source                           | Always Available |
+| -------------- | ----------------------------- | -------------------------------- | ---------------- |
+| **Content**    | Full article text (cleaned)   | Trafilatura                      | ✅ Yes           |
+|                | Article title                 | Trafilatura / Search snippet     | ✅ Yes           |
+|                | Article description/summary   | Trafilatura / Search snippet     | ✅ Usually       |
+|                | Search snippet (200 chars)    | DuckDuckGo / Google / NewsAPI    | ✅ Yes           |
+|                | Article URL                   | All search engines               | ✅ Yes           |
+|                | Image URL (thumbnail)         | NewsAPI / Google                 | Sometimes        |
+| **Source**     | Domain name                   | URL parsing                      | ✅ Yes           |
+|                | Source/publisher name         | NewsAPI / Trafilatura            | ✅ Usually       |
+|                | Source type (news/blog/forum) | Inferred from domain             | Sometimes        |
+| **Author**     | Author name                   | Trafilatura / NewsAPI            | Sometimes        |
+| **Dates**      | Published date                | Trafilatura / NewsAPI / DDG News | ✅ Usually       |
+|                | Collected date                | Our system                       | ✅ Always        |
+| **Metadata**   | Language                      | Trafilatura / HTML lang attr     | ✅ Usually       |
+|                | Country                       | NewsAPI source / domain          | Sometimes        |
+|                | Category/tags                 | Trafilatura meta tags            | Sometimes        |
+| **Engagement** | Like count                    | ❌ Not available                 | N/A              |
+|                | Comment count                 | ❌ Not available                 | N/A              |
+|                | Share count                   | ❌ Not available                 | N/A              |
 
 > Note: Unlike social media, web articles don't expose engagement metrics publicly. We store 0 for likes/comments/shares.
 
@@ -1182,13 +1182,13 @@ Timeframe: 2026-03-01 → 2026-03-06
 
 ### 4.8 Web Rate Limits & Quotas
 
-| Service | Free Tier Limit | What Happens When Exceeded |
-|---------|----------------|---------------------------|
-| **DuckDuckGo** | No official limit (be respectful: ~20-30 req/min) | Temporary block (wait 15 min) |
-| **Google CSE** | 100 queries/day | Returns HTTP 429 (wait until next day or pay) |
-| **NewsAPI** | 100 requests/day | Returns HTTP 429 (wait until next day) |
-| **Trafilatura** | No limit (it's a local library) | Limited by download speed only |
-| **Brave Search** | 2,000 queries/month | Returns HTTP 429 |
+| Service          | Free Tier Limit                                   | What Happens When Exceeded                    |
+| ---------------- | ------------------------------------------------- | --------------------------------------------- |
+| **DuckDuckGo**   | No official limit (be respectful: ~20-30 req/min) | Temporary block (wait 15 min)                 |
+| **Google CSE**   | 100 queries/day                                   | Returns HTTP 429 (wait until next day or pay) |
+| **NewsAPI**      | 100 requests/day                                  | Returns HTTP 429 (wait until next day)        |
+| **Trafilatura**  | No limit (it's a local library)                   | Limited by download speed only                |
+| **Brave Search** | 2,000 queries/month                               | Returns HTTP 429                              |
 
 #### Best Practices
 
@@ -1221,36 +1221,36 @@ class CollectedData:
     # Identity
     id: str                    # UUID (auto-generated)
     project_id: str            # Links to user's project
-    
+
     # Source
     platform: str              # "twitter" | "instagram" | "web"
     platform_post_id: str      # Tweet ID / IG post ID / URL
-    
+
     # Content
     text: str                  # Tweet text / IG caption / article text
     url: str                   # Direct link to original content
     media_urls: list           # Image/video URLs
     post_type: str             # "tweet" / "post" / "reel" / "article"
-    
+
     # Author
     author_username: str       # @handle / IG username / domain name
     author_display_name: str   # Display name / article author
     author_profile_url: str    # Profile link
     author_followers: int      # Follower count (0 for web)
     author_verified: bool      # Verified status
-    
+
     # Engagement
     likes: int                 # Like/favorite count
     comments_count: int        # Reply/comment count
     shares: int                # Retweet/share count
     views: int                 # View/impression count
-    
+
     # Metadata
     hashtags: list             # Extracted hashtags
     mentions: list             # Extracted @mentions
     language: str              # Language code
     matched_keyword: str       # Which keyword triggered this result
-    
+
     # Timestamps
     published_at: datetime     # When the content was published
     collected_at: datetime     # When we collected it
@@ -1258,21 +1258,21 @@ class CollectedData:
 
 ### Field Mapping by Platform
 
-| Unified Field | Twitter (Apify) | Instagram (Apify) | Web (DDG + Trafilatura) |
-|---------------|----------------|-------------------|------------------------|
-| `platform` | `"twitter"` | `"instagram"` | `"web"` |
-| `platform_post_id` | `item["id"]` | `item["id"]` or `item["shortCode"]` | URL |
-| `text` | `item["text"]` | `item["caption"]` | Trafilatura extracted text |
-| `url` | `item["url"]` | `item["url"]` | Article URL |
-| `author_username` | `item["author"]["userName"]` | `item["ownerUsername"]` | Domain name |
-| `author_display_name` | `item["author"]["name"]` | `item["ownerFullName"]` | Author from meta/article |
-| `author_followers` | `item["author"]["followers"]` | `item["ownerFollowerCount"]` | `0` |
-| `likes` | `item["likeCount"]` | `item["likesCount"]` | `0` |
-| `comments_count` | `item["replyCount"]` | `item["commentsCount"]` | `0` |
-| `shares` | `item["retweetCount"]` | `0` | `0` |
-| `views` | `item["viewCount"]` | `item["videoViewCount"]` | `0` |
-| `hashtags` | `item["hashtags"]` | `item["hashtags"]` | `[]` |
-| `published_at` | `item["createdAt"]` | `datetime.fromtimestamp(item["timestamp"])` | Trafilatura date |
+| Unified Field         | Twitter (Apify)               | Instagram (Apify)                           | Web (DDG + Trafilatura)    |
+| --------------------- | ----------------------------- | ------------------------------------------- | -------------------------- |
+| `platform`            | `"twitter"`                   | `"instagram"`                               | `"web"`                    |
+| `platform_post_id`    | `item["id"]`                  | `item["id"]` or `item["shortCode"]`         | URL                        |
+| `text`                | `item["text"]`                | `item["caption"]`                           | Trafilatura extracted text |
+| `url`                 | `item["url"]`                 | `item["url"]`                               | Article URL                |
+| `author_username`     | `item["author"]["userName"]`  | `item["ownerUsername"]`                     | Domain name                |
+| `author_display_name` | `item["author"]["name"]`      | `item["ownerFullName"]`                     | Author from meta/article   |
+| `author_followers`    | `item["author"]["followers"]` | `item["ownerFollowerCount"]`                | `0`                        |
+| `likes`               | `item["likeCount"]`           | `item["likesCount"]`                        | `0`                        |
+| `comments_count`      | `item["replyCount"]`          | `item["commentsCount"]`                     | `0`                        |
+| `shares`              | `item["retweetCount"]`        | `0`                                         | `0`                        |
+| `views`               | `item["viewCount"]`           | `item["videoViewCount"]`                    | `0`                        |
+| `hashtags`            | `item["hashtags"]`            | `item["hashtags"]`                          | `[]`                       |
+| `published_at`        | `item["createdAt"]`           | `datetime.fromtimestamp(item["timestamp"])` | Trafilatura date           |
 
 ---
 
@@ -1421,52 +1421,52 @@ NEWS_API_KEY=xxxxxxxxxxxxxxxxxxxxxxxxx
 
 ### MVP Phase (Recommended)
 
-| Service | What It Covers | Monthly Cost | Notes |
-|---------|---------------|-------------|-------|
-| Apify (free tier) | Twitter + Instagram scraping | $0 | $5 free credits/month |
-| DuckDuckGo Search | Web search (primary) | $0 | No API key needed |
-| Trafilatura | Full article text extraction | $0 | Open-source library |
-| Google Custom Search | Web search (supplementary) | $0 | 100 free queries/day |
-| NewsAPI.org | News articles | $0 | 100 free requests/day |
-| SQLite database | Data storage | $0 | File-based, no server needed |
-| **TOTAL** | | **$0/month** | |
+| Service              | What It Covers               | Monthly Cost | Notes                        |
+| -------------------- | ---------------------------- | ------------ | ---------------------------- |
+| Apify (free tier)    | Twitter + Instagram scraping | $0           | $5 free credits/month        |
+| DuckDuckGo Search    | Web search (primary)         | $0           | No API key needed            |
+| Trafilatura          | Full article text extraction | $0           | Open-source library          |
+| Google Custom Search | Web search (supplementary)   | $0           | 100 free queries/day         |
+| NewsAPI.org          | News articles                | $0           | 100 free requests/day        |
+| SQLite database      | Data storage                 | $0           | File-based, no server needed |
+| **TOTAL**            |                              | **$0/month** |                              |
 
 ### Growth Phase (When client approves project)
 
-| Service | Monthly Cost | Upgrade Reason |
-|---------|-------------|----------------|
-| Apify Starter | $49/mo | More scraping capacity |
-| Twitter Official API Basic | $100/mo | More reliable, legal, 10K tweets/mo |
-| NewsAPI Business | $449/mo | Full article content, unlimited history |
-| PostgreSQL (managed) | $15-25/mo | Production database |
-| Server hosting | $5-20/mo | VPS for background collection |
-| **TOTAL** | **$618-643/mo** | |
+| Service                    | Monthly Cost    | Upgrade Reason                          |
+| -------------------------- | --------------- | --------------------------------------- |
+| Apify Starter              | $49/mo          | More scraping capacity                  |
+| Twitter Official API Basic | $100/mo         | More reliable, legal, 10K tweets/mo     |
+| NewsAPI Business           | $449/mo         | Full article content, unlimited history |
+| PostgreSQL (managed)       | $15-25/mo       | Production database                     |
+| Server hosting             | $5-20/mo        | VPS for background collection           |
+| **TOTAL**                  | **$618-643/mo** |                                         |
 
 ### Enterprise Phase
 
-| Service | Monthly Cost |
-|---------|-------------|
-| Apify Scale | $499/mo |
-| Twitter Pro API | $5,000/mo |
-| Brandwatch / Meltwater | $3,000+/mo |
-| Infrastructure | $200-500/mo |
-| **TOTAL** | **$8,700+/mo** |
+| Service                | Monthly Cost   |
+| ---------------------- | -------------- |
+| Apify Scale            | $499/mo        |
+| Twitter Pro API        | $5,000/mo      |
+| Brandwatch / Meltwater | $3,000+/mo     |
+| Infrastructure         | $200-500/mo    |
+| **TOTAL**              | **$8,700+/mo** |
 
 ---
 
 ## 9. Risk Assessment & Fallback Strategy
 
-| Risk | Likelihood | Impact | Mitigation | Fallback |
-|------|-----------|--------|------------|----------|
-| **Apify Twitter actor breaks** (X changes UI) | Medium | High | Apify maintains actors actively; they usually fix within 24-48 hours | Switch to official Twitter API ($100/mo) or SocialData.tools |
-| **Apify Instagram actor breaks** | Medium | High | Same as above | Switch to official IG Graph API (limited) or RapidAPI alternatives |
-| **Apify free tier credits exhausted** | High (if heavy use) | Medium | Monitor usage, batch keywords efficiently | Upgrade to $49/mo Starter plan |
-| **DuckDuckGo blocks requests** | Low | Medium | Add 2-sec delay between requests, rotate user-agent | Fall back to Google CSE or Brave Search API |
-| **Google CSE daily quota hit** | Medium | Low | Track usage, stop at 90/100 | DuckDuckGo covers the gap (no limit) |
-| **NewsAPI daily quota hit** | Medium | Low | Track usage, prioritize important keywords | DuckDuckGo news search covers the gap |
-| **Trafilatura can't extract some sites** | Medium | Low | Some sites have anti-scraping; ~10-20% failure rate is normal | Use search snippet as fallback text |
-| **Rate limiting from target websites** | Medium | Low | Batch processing with delays | Skip problematic URLs, sufficient data from other URLs |
-| **Legal/ToS issues** | Low | High | Use official APIs where possible, scrape only public data | Switch to fully official API stack |
+| Risk                                          | Likelihood          | Impact | Mitigation                                                           | Fallback                                                           |
+| --------------------------------------------- | ------------------- | ------ | -------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| **Apify Twitter actor breaks** (X changes UI) | Medium              | High   | Apify maintains actors actively; they usually fix within 24-48 hours | Switch to official Twitter API ($100/mo) or SocialData.tools       |
+| **Apify Instagram actor breaks**              | Medium              | High   | Same as above                                                        | Switch to official IG Graph API (limited) or RapidAPI alternatives |
+| **Apify free tier credits exhausted**         | High (if heavy use) | Medium | Monitor usage, batch keywords efficiently                            | Upgrade to $49/mo Starter plan                                     |
+| **DuckDuckGo blocks requests**                | Low                 | Medium | Add 2-sec delay between requests, rotate user-agent                  | Fall back to Google CSE or Brave Search API                        |
+| **Google CSE daily quota hit**                | Medium              | Low    | Track usage, stop at 90/100                                          | DuckDuckGo covers the gap (no limit)                               |
+| **NewsAPI daily quota hit**                   | Medium              | Low    | Track usage, prioritize important keywords                           | DuckDuckGo news search covers the gap                              |
+| **Trafilatura can't extract some sites**      | Medium              | Low    | Some sites have anti-scraping; ~10-20% failure rate is normal        | Use search snippet as fallback text                                |
+| **Rate limiting from target websites**        | Medium              | Low    | Batch processing with delays                                         | Skip problematic URLs, sufficient data from other URLs             |
+| **Legal/ToS issues**                          | Low                 | High   | Use official APIs where possible, scrape only public data            | Switch to fully official API stack                                 |
 
 ### Fallback Priority Chain
 
@@ -1518,7 +1518,7 @@ from urllib.parse import urlparse, parse_qs, urlencode, urlunparse
 def normalize_url(url: str) -> str:
     """Normalize URL for deduplication."""
     parsed = urlparse(url.lower().strip())
-    
+
     # Remove tracking parameters
     tracking_params = {
         'utm_source', 'utm_medium', 'utm_campaign', 'utm_term',
@@ -1529,7 +1529,7 @@ def normalize_url(url: str) -> str:
         k: v for k, v in query_params.items()
         if k not in tracking_params
     }
-    
+
     clean_url = urlunparse((
         parsed.scheme,
         parsed.netloc,
@@ -1538,23 +1538,23 @@ def normalize_url(url: str) -> str:
         urlencode(clean_params, doseq=True),
         '',  # Remove fragment
     ))
-    
+
     return clean_url
 ```
 
 ### Data Validation Rules
 
-| Rule | Applied To | Action |
-|------|-----------|--------|
-| Text must be > 10 characters | All platforms | Skip if too short |
-| Article text must be > 50 characters | Web only | Skip if too short |
-| Must have platform_post_id | All | Skip if missing |
-| Date must be within timeframe | All | Filter out if outside range |
-| No duplicate IDs per project | All | Skip if already exists |
-| URLs must be valid HTTP(S) | Web | Skip if invalid |
-| Skip social media URLs | Web | Filter (those are covered by other collectors) |
-| Cap text at 10,000 characters | Web | Truncate (save DB space) |
-| Cap text at 1,000 characters | Twitter | Truncate (tweets are short anyway) |
+| Rule                                 | Applied To    | Action                                         |
+| ------------------------------------ | ------------- | ---------------------------------------------- |
+| Text must be > 10 characters         | All platforms | Skip if too short                              |
+| Article text must be > 50 characters | Web only      | Skip if too short                              |
+| Must have platform_post_id           | All           | Skip if missing                                |
+| Date must be within timeframe        | All           | Filter out if outside range                    |
+| No duplicate IDs per project         | All           | Skip if already exists                         |
+| URLs must be valid HTTP(S)           | Web           | Skip if invalid                                |
+| Skip social media URLs               | Web           | Filter (those are covered by other collectors) |
+| Cap text at 10,000 characters        | Web           | Truncate (save DB space)                       |
+| Cap text at 1,000 characters         | Twitter       | Truncate (tweets are short anyway)             |
 
 ---
 
@@ -1572,14 +1572,14 @@ Single FastAPI Server (uvicorn)
 
 ### Scaling Steps (When Needed)
 
-| Step | When | What to Upgrade |
-|------|------|----------------|
-| **Step 1** | >100 concurrent users | SQLite → PostgreSQL |
-| **Step 2** | >50 projects collecting simultaneously | Background tasks → Celery + Redis |
-| **Step 3** | >10K collected items | Add Elasticsearch for search/filtering |
-| **Step 4** | >100K collected items | Add read replicas, connection pooling |
-| **Step 5** | Real-time monitoring needed | Add WebSocket notifications |
-| **Step 6** | Enterprise scale | Add Kafka, microservices, Kubernetes |
+| Step       | When                                   | What to Upgrade                        |
+| ---------- | -------------------------------------- | -------------------------------------- |
+| **Step 1** | >100 concurrent users                  | SQLite → PostgreSQL                    |
+| **Step 2** | >50 projects collecting simultaneously | Background tasks → Celery + Redis      |
+| **Step 3** | >10K collected items                   | Add Elasticsearch for search/filtering |
+| **Step 4** | >100K collected items                  | Add read replicas, connection pooling  |
+| **Step 5** | Real-time monitoring needed            | Add WebSocket notifications            |
+| **Step 6** | Enterprise scale                       | Add Kafka, microservices, Kubernetes   |
 
 ---
 
@@ -1587,19 +1587,19 @@ Single FastAPI Server (uvicorn)
 
 ### Platform Terms of Service
 
-| Platform | ToS URL | Key Restrictions |
-|----------|---------|-----------------|
-| X (Twitter) | https://developer.x.com/en/developer-terms | No reselling raw data, must delete suspended accounts' data |
-| Instagram (Meta) | https://developers.facebook.com/terms/ | No automated data collection without approval |
-| General web scraping | N/A | Respect robots.txt, rate limits |
+| Platform             | ToS URL                                    | Key Restrictions                                            |
+| -------------------- | ------------------------------------------ | ----------------------------------------------------------- |
+| X (Twitter)          | https://developer.x.com/en/developer-terms | No reselling raw data, must delete suspended accounts' data |
+| Instagram (Meta)     | https://developers.facebook.com/terms/     | No automated data collection without approval               |
+| General web scraping | N/A                                        | Respect robots.txt, rate limits                             |
 
 ### Legal Precedents
 
-| Case | Year | Ruling | Relevance |
-|------|------|--------|-----------|
-| **hiQ Labs v. LinkedIn** | 2022 | Scraping publicly available data is not a CFAA violation | Public data scraping may be legal |
-| **Meta v. BrandTotal** | 2022 | Platforms can restrict data collection via ToS | ToS enforcement upheld |
-| **X Corp v. Bright Data** | 2024 | Public data scraping may be allowed even against ToS | Still evolving |
+| Case                      | Year | Ruling                                                   | Relevance                         |
+| ------------------------- | ---- | -------------------------------------------------------- | --------------------------------- |
+| **hiQ Labs v. LinkedIn**  | 2022 | Scraping publicly available data is not a CFAA violation | Public data scraping may be legal |
+| **Meta v. BrandTotal**    | 2022 | Platforms can restrict data collection via ToS           | ToS enforcement upheld            |
+| **X Corp v. Bright Data** | 2024 | Public data scraping may be allowed even against ToS     | Still evolving                    |
 
 ### Our Compliance Strategy
 
@@ -1614,18 +1614,18 @@ Single FastAPI Server (uvicorn)
 
 ## 13. Implementation Timeline
 
-| Day | Task | Deliverable |
-|-----|------|-------------|
-| **Day 1** | Set up project structure, database, auth (signup/login) | Working auth endpoints |
-| **Day 2** | Build project CRUD (create/list/get/update/delete) | Working project management |
-| **Day 3** | Build Twitter collector (Apify) | Twitter data collection working |
-| **Day 4** | Build Instagram collector (Apify) | Instagram data collection working |
-| **Day 5** | Build Web Browsing collector (DDG + Trafilatura) | Web data collection working |
-| **Day 6** | Build data orchestrator + background tasks | Full pipeline working end-to-end |
-| **Day 7** | Build data retrieval endpoints (pagination, filters) | API to view collected data |
-| **Day 8** | Testing, bug fixes, error handling | Stable MVP |
-| **Day 9** | Documentation, .env setup guide | Deployment-ready |
-| **Day 10** | Deploy to server, final testing | **MVP Live** |
+| Day        | Task                                                    | Deliverable                       |
+| ---------- | ------------------------------------------------------- | --------------------------------- |
+| **Day 1**  | Set up project structure, database, auth (signup/login) | Working auth endpoints            |
+| **Day 2**  | Build project CRUD (create/list/get/update/delete)      | Working project management        |
+| **Day 3**  | Build Twitter collector (Apify)                         | Twitter data collection working   |
+| **Day 4**  | Build Instagram collector (Apify)                       | Instagram data collection working |
+| **Day 5**  | Build Web Browsing collector (DDG + Trafilatura)        | Web data collection working       |
+| **Day 6**  | Build data orchestrator + background tasks              | Full pipeline working end-to-end  |
+| **Day 7**  | Build data retrieval endpoints (pagination, filters)    | API to view collected data        |
+| **Day 8**  | Testing, bug fixes, error handling                      | Stable MVP                        |
+| **Day 9**  | Documentation, .env setup guide                         | Deployment-ready                  |
+| **Day 10** | Deploy to server, final testing                         | **MVP Live**                      |
 
 ---
 
@@ -1633,94 +1633,94 @@ Single FastAPI Server (uvicorn)
 
 ### Official Platform Developer Portals
 
-| Platform | URL |
-|----------|-----|
-| Twitter/X Developer | https://developer.x.com/ |
-| Twitter API v2 Docs | https://developer.x.com/en/docs/twitter-api |
-| Twitter API Pricing | https://developer.x.com/en/portal/products |
-| Meta Developer (FB/IG) | https://developers.facebook.com/ |
-| Instagram Graph API | https://developers.facebook.com/docs/instagram-platform/instagram-graph-api |
+| Platform                 | URL                                                                                        |
+| ------------------------ | ------------------------------------------------------------------------------------------ |
+| Twitter/X Developer      | https://developer.x.com/                                                                   |
+| Twitter API v2 Docs      | https://developer.x.com/en/docs/twitter-api                                                |
+| Twitter API Pricing      | https://developer.x.com/en/portal/products                                                 |
+| Meta Developer (FB/IG)   | https://developers.facebook.com/                                                           |
+| Instagram Graph API      | https://developers.facebook.com/docs/instagram-platform/instagram-graph-api                |
 | Instagram Hashtag Search | https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/hashtag-search |
 
 ### Apify (Twitter + Instagram Scraping)
 
-| Resource | URL |
-|----------|-----|
-| Apify Homepage | https://apify.com/ |
-| Apify Signup (Free) | https://apify.com/sign-up |
-| Apify Console | https://console.apify.com/ |
-| API Token Page | https://console.apify.com/account/integrations |
-| Apify Pricing | https://apify.com/pricing |
-| Apify Python SDK | https://github.com/apify/apify-client-python |
-| Apify API Docs | https://docs.apify.com/api/v2 |
-| Twitter Scraper Actor | https://apify.com/apify/twitter-scraper |
+| Resource                  | URL                                               |
+| ------------------------- | ------------------------------------------------- |
+| Apify Homepage            | https://apify.com/                                |
+| Apify Signup (Free)       | https://apify.com/sign-up                         |
+| Apify Console             | https://console.apify.com/                        |
+| API Token Page            | https://console.apify.com/account/integrations    |
+| Apify Pricing             | https://apify.com/pricing                         |
+| Apify Python SDK          | https://github.com/apify/apify-client-python      |
+| Apify API Docs            | https://docs.apify.com/api/v2                     |
+| Twitter Scraper Actor     | https://apify.com/apify/twitter-scraper           |
 | Instagram Hashtag Scraper | https://apify.com/apify/instagram-hashtag-scraper |
-| Instagram Scraper (Full) | https://apify.com/apify/instagram-scraper |
+| Instagram Scraper (Full)  | https://apify.com/apify/instagram-scraper         |
 | Instagram Comment Scraper | https://apify.com/apify/instagram-comment-scraper |
 | Instagram Profile Scraper | https://apify.com/apify/instagram-profile-scraper |
 
 ### Web Search APIs
 
-| Service | URL |
-|---------|-----|
-| DuckDuckGo Search (Python) | https://github.com/deedy5/duckduckgo_search |
-| Google Custom Search API | https://developers.google.com/custom-search/v1 |
-| Google API Console | https://console.cloud.google.com/apis/credentials |
-| Programmable Search Engine | https://programmablesearchengine.google.com/ |
-| Bing Web Search API | https://www.microsoft.com/en-us/bing/apis/bing-web-search-api |
-| Brave Search API | https://brave.com/search/api/ |
-| SerpAPI | https://serpapi.com/ |
-| Serper.dev | https://serper.dev/ |
+| Service                    | URL                                                           |
+| -------------------------- | ------------------------------------------------------------- |
+| DuckDuckGo Search (Python) | https://github.com/deedy5/duckduckgo_search                   |
+| Google Custom Search API   | https://developers.google.com/custom-search/v1                |
+| Google API Console         | https://console.cloud.google.com/apis/credentials             |
+| Programmable Search Engine | https://programmablesearchengine.google.com/                  |
+| Bing Web Search API        | https://www.microsoft.com/en-us/bing/apis/bing-web-search-api |
+| Brave Search API           | https://brave.com/search/api/                                 |
+| SerpAPI                    | https://serpapi.com/                                          |
+| Serper.dev                 | https://serper.dev/                                           |
 
 ### News APIs
 
-| Service | URL |
-|---------|-----|
-| NewsAPI.org | https://newsapi.org/ |
-| NewsAPI Docs | https://newsapi.org/docs |
-| NewsAPI Register | https://newsapi.org/register |
-| GNews API | https://gnews.io/ |
-| Mediastack | https://mediastack.com/ |
-| Currents API | https://currentsapi.services/ |
-| The News API | https://www.thenewsapi.com/ |
-| Event Registry | https://eventregistry.org/ |
+| Service          | URL                           |
+| ---------------- | ----------------------------- |
+| NewsAPI.org      | https://newsapi.org/          |
+| NewsAPI Docs     | https://newsapi.org/docs      |
+| NewsAPI Register | https://newsapi.org/register  |
+| GNews API        | https://gnews.io/             |
+| Mediastack       | https://mediastack.com/       |
+| Currents API     | https://currentsapi.services/ |
+| The News API     | https://www.thenewsapi.com/   |
+| Event Registry   | https://eventregistry.org/    |
 
 ### Content Extraction
 
-| Tool | URL |
-|------|-----|
-| Trafilatura (GitHub) | https://github.com/adbar/trafilatura |
-| Trafilatura Docs | https://trafilatura.readthedocs.io/ |
-| newspaper3k | https://github.com/codelucas/newspaper |
-| Goose3 | https://github.com/goose3/goose3 |
-| readability-lxml | https://github.com/buriy/python-readability |
-| Jina Reader API | https://r.jina.ai/ |
+| Tool                 | URL                                         |
+| -------------------- | ------------------------------------------- |
+| Trafilatura (GitHub) | https://github.com/adbar/trafilatura        |
+| Trafilatura Docs     | https://trafilatura.readthedocs.io/         |
+| newspaper3k          | https://github.com/codelucas/newspaper      |
+| Goose3               | https://github.com/goose3/goose3            |
+| readability-lxml     | https://github.com/buriy/python-readability |
+| Jina Reader API      | https://r.jina.ai/                          |
 
 ### Alternative Twitter Data Providers
 
-| Provider | URL |
-|----------|-----|
-| SocialData.tools | https://socialdata.tools/ |
-| Bright Data | https://brightdata.com/products/datasets/social-media |
-| Phantombuster | https://phantombuster.com/ |
-| RapidAPI Marketplace | https://rapidapi.com/collection/social-media-apis |
+| Provider             | URL                                                   |
+| -------------------- | ----------------------------------------------------- |
+| SocialData.tools     | https://socialdata.tools/                             |
+| Bright Data          | https://brightdata.com/products/datasets/social-media |
+| Phantombuster        | https://phantombuster.com/                            |
+| RapidAPI Marketplace | https://rapidapi.com/collection/social-media-apis     |
 
 ### Python Libraries (pip install)
 
-| Package | Install Command | Purpose |
-|---------|----------------|---------|
-| FastAPI | `pip install fastapi` | Web framework |
-| Uvicorn | `pip install uvicorn[standard]` | ASGI server |
-| SQLAlchemy | `pip install sqlalchemy[asyncio]` | ORM |
-| aiosqlite | `pip install aiosqlite` | SQLite async driver |
-| Apify Client | `pip install apify-client` | Apify API client |
-| Tweepy | `pip install tweepy` | Twitter Official API |
-| DuckDuckGo Search | `pip install duckduckgo-search` | Web search |
-| Trafilatura | `pip install trafilatura` | Article extraction |
-| httpx | `pip install httpx` | Async HTTP client |
-| Passlib | `pip install passlib[bcrypt]` | Password hashing |
-| python-jose | `pip install python-jose[cryptography]` | JWT tokens |
-| Pydantic Settings | `pip install pydantic-settings` | Config from .env |
+| Package           | Install Command                         | Purpose              |
+| ----------------- | --------------------------------------- | -------------------- |
+| FastAPI           | `pip install fastapi`                   | Web framework        |
+| Uvicorn           | `pip install uvicorn[standard]`         | ASGI server          |
+| SQLAlchemy        | `pip install sqlalchemy[asyncio]`       | ORM                  |
+| aiosqlite         | `pip install aiosqlite`                 | SQLite async driver  |
+| Apify Client      | `pip install apify-client`              | Apify API client     |
+| Tweepy            | `pip install tweepy`                    | Twitter Official API |
+| DuckDuckGo Search | `pip install duckduckgo-search`         | Web search           |
+| Trafilatura       | `pip install trafilatura`               | Article extraction   |
+| httpx             | `pip install httpx`                     | Async HTTP client    |
+| Passlib           | `pip install passlib[bcrypt]`           | Password hashing     |
+| python-jose       | `pip install python-jose[cryptography]` | JWT tokens           |
+| Pydantic Settings | `pip install pydantic-settings`         | Config from .env     |
 
 ---
 

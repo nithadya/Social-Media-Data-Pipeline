@@ -1,32 +1,35 @@
-"""
-User schemas — request/response models for auth endpoints.
-"""
+from pydantic import BaseModel, field_validator
 
-from datetime import datetime
-from pydantic import BaseModel, EmailStr, Field
-
-
-# ── Request schemas ──
 
 class UserCreate(BaseModel):
-    email: EmailStr
-    username: str = Field(..., min_length=3, max_length=100, pattern=r"^[a-zA-Z0-9_]+$")
-    password: str = Field(..., min_length=6, max_length=100)
+    username: str
+    password: str
+
+    @field_validator("username")
+    @classmethod
+    def username_valid(cls, v: str) -> str:
+        v = v.strip()
+        if len(v) < 3 or len(v) > 50:
+            raise ValueError("Username must be 3-50 characters")
+        return v
+
+    @field_validator("password")
+    @classmethod
+    def password_min_length(cls, v: str) -> str:
+        if len(v) < 6:
+            raise ValueError("Password must be at least 6 characters")
+        return v
 
 
 class UserLogin(BaseModel):
-    email: EmailStr
+    username: str
     password: str
 
 
-# ── Response schemas ──
-
 class UserResponse(BaseModel):
     id: str
-    email: str
     username: str
     is_active: bool
-    created_at: datetime
 
     model_config = {"from_attributes": True}
 

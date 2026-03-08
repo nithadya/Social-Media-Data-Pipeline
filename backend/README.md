@@ -1,162 +1,133 @@
-# TalkWatch MVP — Backend
+# TalkWatch Backend
 
-Social media monitoring platform MVP built with **FastAPI** + **Python**.
+Social media monitoring & analytics API built with FastAPI + PostgreSQL.
 
-## Quick Start
+## Tech Stack
 
-### 1. Create virtual environment
+- **FastAPI** — async Python web framework
+- **PostgreSQL 16** — database (via Docker)
+- **SQLAlchemy 2.0 async** — ORM with asyncpg driver
+- **Apify** — data collection from Twitter, Instagram, Google
+- **Gemini / Groq** — LLM chat with collected data
+- **ngrok** — expose local server for frontend dev
+
+## Quick Setup
+
+### 1. Start PostgreSQL
 
 ```bash
-cd backend
-python -m venv venv
-
-# Windows
-venv\Scripts\activate
-
-# macOS/Linux
-source venv/bin/activate
+docker compose up -d
 ```
 
-### 2. Install dependencies
+### 2. Create virtual environment
+
+```bash
+python -m venv venv
+venv\Scripts\activate        # Windows
+# source venv/bin/activate   # macOS/Linux
+```
+
+### 3. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 3. Configure environment
+### 4. Configure environment
 
 ```bash
-cp .env.example .env
-# Edit .env and add your API keys
+copy .env.example .env
+# Edit .env with your API keys
 ```
 
-### 4. Run the server
+Required keys:
+
+- `APIFY_API_TOKEN` — get from https://console.apify.com/account/integrations
+- `GEMINI_API_KEY` or `GROQ_API_KEY` — at least one LLM key
+
+### 5. Run the server
 
 ```bash
-uvicorn app.main:app --reload --port 8000
+python run.py
 ```
 
-### 5. Open API docs
+Server starts at **http://localhost:8000**
+API docs at **http://localhost:8000/docs**
 
-- Swagger UI: http://localhost:8000/docs
-- ReDoc: http://localhost:8000/redoc
+### 6. Expose via ngrok (optional)
 
----
-
-## Project Structure
+Set in `.env`:
 
 ```
-backend/
-├── app/
-│   ├── main.py                  # FastAPI entry point
-│   ├── config.py                # Settings from .env
-│   ├── database.py              # Async SQLAlchemy setup
-│   ├── models/
-│   │   ├── user.py              # User model
-│   │   ├── project.py           # Project model (keywords, timeframe, platforms)
-│   │   └── collected_data.py    # Unified social media post model
-│   ├── schemas/
-│   │   ├── user.py              # Auth request/response schemas
-│   │   ├── project.py           # Project CRUD schemas
-│   │   └── collected_data.py    # Data response schemas
-│   ├── routers/
-│   │   ├── auth.py              # POST /api/auth/signup, /login, GET /me
-│   │   ├── projects.py          # CRUD /api/projects
-│   │   └── data.py              # GET /api/projects/{id}/data
-│   ├── services/
-│   │   ├── twitter_collector.py    # Twitter/X API v2 via tweepy
-│   │   ├── instagram_collector.py  # Instagram via Apify
-│   │   ├── facebook_collector.py   # Facebook via Apify
-│   │   └── data_collector.py       # Orchestrator (background task)
-│   └── utils/
-│       └── security.py          # Password hashing, JWT tokens
-├── requirements.txt
-├── .env.example
-└── README.md
+USE_NGROK=true
+NGROK_AUTH_TOKEN=your_ngrok_token
 ```
+
+Then run `python run.py` — the public URL will be printed in the console.
 
 ---
 
 ## API Endpoints
 
-### Authentication
+### Auth
 
-| Method | Endpoint           | Description              |
-| ------ | ------------------ | ------------------------ |
-| POST   | `/api/auth/signup` | Register new user        |
-| POST   | `/api/auth/login`  | Login, get JWT token     |
-| GET    | `/api/auth/me`     | Get current user profile |
+| Method | Endpoint           | Description       |
+| ------ | ------------------ | ----------------- |
+| POST   | `/api/auth/signup` | Create account    |
+| POST   | `/api/auth/login`  | Login & get token |
+| GET    | `/api/auth/me`     | Get current user  |
 
 ### Projects
 
-| Method | Endpoint             | Description                               |
-| ------ | -------------------- | ----------------------------------------- |
-| POST   | `/api/projects`      | Create project (triggers data collection) |
-| GET    | `/api/projects`      | List all user's projects                  |
-| GET    | `/api/projects/{id}` | Get single project                        |
-| PUT    | `/api/projects/{id}` | Update project                            |
-| DELETE | `/api/projects/{id}` | Delete project + data                     |
+| Method | Endpoint                     | Description                          |
+| ------ | ---------------------------- | ------------------------------------ |
+| POST   | `/api/projects/`             | Create project (triggers collection) |
+| GET    | `/api/projects/`             | List user's projects                 |
+| GET    | `/api/projects/{id}`         | Get project details                  |
+| DELETE | `/api/projects/{id}`         | Delete project                       |
+| POST   | `/api/projects/{id}/collect` | Re-trigger data collection           |
 
-### Collected Data
+### Data & Charts
 
-| Method | Endpoint                            | Description                                 |
-| ------ | ----------------------------------- | ------------------------------------------- |
-| GET    | `/api/projects/{id}/data`           | Get collected posts (paginated, filterable) |
-| GET    | `/api/projects/{id}/data/status`    | Collection status + counts                  |
-| POST   | `/api/projects/{id}/data/recollect` | Trigger re-collection                       |
+| Method | Endpoint                        | Description              |
+| ------ | ------------------------------- | ------------------------ |
+| GET    | `/api/projects/{id}/data/`      | Paginated collected data |
+| GET    | `/api/projects/{id}/data/stats` | Chart-ready statistics   |
 
----
+### Chat (LLM)
 
-## API Keys Required
-
-| Service                          | Where to Get                                   | Cost                |
-| -------------------------------- | ---------------------------------------------- | ------------------- |
-| **Twitter/X API**                | https://developer.x.com/en/portal/dashboard    | Basic: $100/mo      |
-| **Apify** (Instagram + Facebook) | https://console.apify.com/account/integrations | Free: $5/mo credits |
-
----
-
-## How Data Collection Works
-
-1. User creates a project with keywords, timeframe, and platforms
-2. A **background task** starts automatically
-3. For each selected platform:
-   - **Twitter**: Searches tweets via official API v2 (`tweepy`)
-   - **Instagram**: Scrapes hashtag posts via Apify actor
-   - **Facebook**: Scrapes public posts via Apify actor
-4. Results are **normalized** into a unified schema
-5. **Deduplicated** against existing data
-6. Stored in the database
-7. Project status updated to "completed"
+| Method | Endpoint                                 | Description         |
+| ------ | ---------------------------------------- | ------------------- |
+| POST   | `/api/projects/{id}/chat/`               | Send message to LLM |
+| GET    | `/api/projects/{id}/chat/sessions`       | List chat sessions  |
+| GET    | `/api/projects/{id}/chat/sessions/{sid}` | Get chat history    |
+| DELETE | `/api/projects/{id}/chat/sessions/{sid}` | Delete session      |
 
 ---
 
-## Example: Create a Project (cURL)
+## Example: Create Project
 
-```bash
-# 1. Signup
-curl -X POST http://localhost:8000/api/auth/signup \
-  -H "Content-Type: application/json" \
-  -d '{"email": "test@example.com", "username": "testuser", "password": "secret123"}'
+```json
+POST /api/projects/
+Authorization: Bearer <token>
 
-# 2. Create project (use the token from signup response)
-curl -X POST http://localhost:8000/api/projects \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer YOUR_TOKEN_HERE" \
-  -d '{
-    "name": "Brand Monitor",
-    "description": "Track brand mentions",
-    "keywords": ["fastapi", "python", "webdev"],
-    "start_date": "2026-03-01T00:00:00Z",
-    "end_date": "2026-03-06T00:00:00Z",
-    "platforms": ["twitter", "instagram"]
-  }'
+{
+  "name": "AI Industry Monitor",
+  "description": "Track AI industry trends",
+  "keywords": ["artificial intelligence", "ChatGPT", "LLM"],
+  "platforms": ["twitter", "instagram", "google"],
+  "timeframe_type": "last_7_days"
+}
+```
 
-# 3. Check collection status
-curl http://localhost:8000/api/projects/PROJECT_ID/data/status \
-  -H "Authorization: Bearer YOUR_TOKEN_HERE"
+Timeframe options: `last_24_hours`, `last_7_days`, `last_30_days`, `last_90_days`, `custom`
 
-# 4. Get collected data
-curl "http://localhost:8000/api/projects/PROJECT_ID/data?platform=twitter&limit=10" \
-  -H "Authorization: Bearer YOUR_TOKEN_HERE"
+For custom timeframe:
+
+```json
+{
+  "timeframe_type": "custom",
+  "start_date": "2026-02-01",
+  "end_date": "2026-03-01"
+}
 ```

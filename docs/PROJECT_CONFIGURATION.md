@@ -91,6 +91,51 @@
 4. **User queries data** → paginated list or aggregated stats (for charts)
 5. **User chats with LLM** → project data loaded as context → LLM generates response
 
+### Application Startup Flowchart
+
+```mermaid
+flowchart TD
+    A["python run.py"] --> B{USE_NGROK = true?}
+    B -- Yes --> C[Set ngrok auth token]
+    C --> D[Create ngrok tunnel on port 8000]
+    D --> E[Print public ngrok URL]
+    E --> F[Start Uvicorn server on 0.0.0.0:8000]
+    B -- No --> F
+    F --> G[FastAPI lifespan event triggers]
+    G --> H["init_db() — create async engine"]
+    H --> I["Run Base.metadata.create_all()"]
+    I --> J[All tables created if not exist]
+    J --> K[Application ready — accepting requests]
+    K --> L{Request arrives}
+    L --> M[CORS middleware processes headers]
+    M --> N[Route matched to correct Router]
+    N --> O[Handler processes request]
+    O --> P[JSON response returned to client]
+```
+
+### Full User Journey Flowchart
+
+```mermaid
+flowchart TD
+    A[User opens app] --> B[POST /api/auth/signup or /login]
+    B --> C[Receive JWT token]
+    C --> D[POST /api/projects/ — create project]
+    D --> E[Project saved to DB with status=pending]
+    E --> F[Background task triggered automatically]
+    F --> G[Collector resolves timeframe dates]
+    G --> H[Loop through each platform + keyword]
+    H --> I[Call Apify actors via API]
+    I --> J[Save results to collected_data table]
+    J --> K{More platforms/keywords?}
+    K -- Yes --> H
+    K -- No --> L[Project status = completed]
+    L --> M[GET /data/ — view paginated results]
+    L --> N[GET /data/stats — view chart-ready stats]
+    L --> O[POST /chat/ — ask LLM about the data]
+    O --> P[LLM reads project data as context]
+    P --> Q[LLM generates analysis response]
+```
+
 ---
 
 ## 3. Technology Stack
@@ -340,6 +385,40 @@ AsyncSessionLocal = async_sessionmaker(engine, class_=AsyncSession, expire_on_co
 - **`expire_on_commit=False`** — objects remain accessible after commit without re-query
 - **Auto-create tables** — `init_db()` runs `Base.metadata.create_all` on startup via FastAPI lifespan
 
+### Database Initialization Flowchart
+
+```mermaid
+flowchart TD
+    A[FastAPI app starts — lifespan event] --> B["Call init_db()"]
+    B --> C["Create async engine from DATABASE_URL"]
+    C --> D{PostgreSQL container running?}
+    D -- No --> E["Connection error — app fails to start"]
+    D -- Yes --> F["engine.begin() — open connection"]
+    F --> G["Run conn.run_sync(Base.metadata.create_all)"]
+    G --> H{Tables already exist?}
+    H -- Yes --> I[Skip — no changes made]
+    H -- No --> J["Create tables: users, projects,\ncollected_data, chat_sessions, chat_messages"]
+    I --> K[Database ready for queries]
+    J --> K
+    K --> L["AsyncSessionLocal available for dependency injection"]
+```
+
+### Database Request Lifecycle Flowchart
+
+```mermaid
+flowchart TD
+    A[API request arrives] --> B["FastAPI calls get_db() dependency"]
+    B --> C["AsyncSessionLocal() creates new session"]
+    C --> D[Session yielded to route handler]
+    D --> E[Handler performs DB operations]
+    E --> F{Operations successful?}
+    F -- Yes --> G["Session auto-commits (if needed)"]
+    F -- No --> H["Session rolls back on exception"]
+    G --> I[Session closed automatically]
+    H --> I
+    I --> J[Response returned to client]
+```
+
 ---
 
 ## 7. Database Schema (ERD)
@@ -476,6 +555,59 @@ This dependency:
 3. Queries the database for the user
 4. Raises `401 Unauthorized` if anything fails
 
+### Signup Process Flowchart
+
+```mermaid
+flowchart TD
+    A["Client: POST /api/auth/signup"] --> B["Receive {username, password}"]
+    B --> C{Username length 3–50 chars?}
+    C -- No --> D["400 Bad Request"]
+    C -- Yes --> E{Password length ≥ 6 chars?}
+    E -- No --> D
+    E -- Yes --> F["Query DB: does username already exist?"]
+    F --> G{Username taken?}
+    G -- Yes --> H["400: Username already registered"]
+    G -- No --> I["Hash password with bcrypt"]
+    I --> J["Generate UUID for user ID"]
+    J --> K["Insert new user into users table"]
+    K --> L["Create JWT token with sub=user_id"]
+    L --> M["Return {access_token, token_type, user}"]
+```
+
+### Login Process Flowchart
+
+```mermaid
+flowchart TD
+    A["Client: POST /api/auth/login"] --> B["Receive {username, password}"]
+    B --> C["Query DB: find user by username"]
+    C --> D{User found?}
+    D -- No --> E["401 Unauthorized: Invalid credentials"]
+    D -- Yes --> F["Verify password against bcrypt hash"]
+    F --> G{Password matches?}
+    G -- No --> E
+    G -- Yes --> H["Create JWT token with sub=user_id, exp=24h"]
+    H --> I["Return {access_token, token_type, user}"]
+```
+
+### JWT Token Validation Flowchart (Every Protected Request)
+
+```mermaid
+flowchart TD
+    A["Client sends request with\nAuthorization: Bearer <token>"] --> B["get_current_user() dependency invoked"]
+    B --> C{Authorization header present?}
+    C -- No --> D["401 Unauthorized"]
+    C -- Yes --> E["Extract token from Bearer scheme"]
+    E --> F["Decode JWT using JWT_SECRET_KEY + HS256"]
+    F --> G{Token valid & not expired?}
+    G -- No --> D
+    G -- Yes --> H["Extract 'sub' (user_id) from payload"]
+    H --> I["Query DB: find user by ID"]
+    I --> J{User exists & is_active?}
+    J -- No --> D
+    J -- Yes --> K["Return User object to route handler"]
+    K --> L["Route handler proceeds with current_user"]
+```
+
 ---
 
 ## 9. API Endpoints Reference
@@ -598,6 +730,59 @@ This dependency:
 - If `session_id` is `null`, a new chat session is created automatically
 - If `session_id` is provided, the message is added to that session's history
 
+### Project Creation Flowchart
+
+```mermaid
+flowchart TD
+    A["Client: POST /api/projects/"] --> B["Authenticate via JWT (get_current_user)"]
+    B --> C{Token valid?}
+    C -- No --> D["401 Unauthorized"]
+    C -- Yes --> E["Validate request body (ProjectCreate schema)"]
+    E --> F{Validation passes?}
+    F -- No --> G["422 Unprocessable Entity"]
+    F -- Yes --> H["Generate UUID for project"]
+    H --> I["Save project to DB with status=pending"]
+    I --> J["Add background task: run_collection()"]
+    J --> K["Return 201 + ProjectResponse immediately"]
+    K --> L["(Background) Collection starts asynchronously"]
+```
+
+### Project Deletion Flowchart
+
+```mermaid
+flowchart TD
+    A["Client: DELETE /api/projects/{id}"] --> B["Authenticate via JWT"]
+    B --> C["Query project by ID"]
+    C --> D{Project exists?}
+    D -- No --> E["404 Not Found"]
+    D -- Yes --> F{Project belongs to current user?}
+    F -- No --> E
+    F -- Yes --> G["CASCADE DELETE triggers"]
+    G --> H["Delete all collected_data for project"]
+    G --> I["Delete all chat_sessions + messages"]
+    H --> J["Delete project record"]
+    I --> J
+    J --> K["Return 200 OK"]
+```
+
+### Data Query Flowchart
+
+```mermaid
+flowchart TD
+    A["Client: GET /data/?page=1&page_size=20"] --> B["Authenticate via JWT"]
+    B --> C["Verify project belongs to user"]
+    C --> D{Filters provided?}
+    D -- Yes platform --> E["Add WHERE platform = ?"]
+    D -- Yes keyword --> F["Add WHERE keyword_matched = ?"]
+    D -- No filters --> G["No extra WHERE clauses"]
+    E --> H["Execute COUNT query for total"]
+    F --> H
+    G --> H
+    H --> I["Execute SELECT with LIMIT/OFFSET"]
+    I --> J["Calculate total_pages = ceil(total / page_size)"]
+    J --> K["Return {data, total, page, total_pages}"]
+```
+
 ---
 
 ## 10. Data Collection Pipeline
@@ -630,6 +815,103 @@ POST /api/projects/  ──► Save to DB  ──► BackgroundTasks.add_task(ru
                               ▼
                      project.status = "completed"
                      (or "failed" on error)
+```
+
+### Data Collection Orchestrator Flowchart
+
+```mermaid
+flowchart TD
+    A["run_collection(project_id) triggered"] --> B["Open new async DB session"]
+    B --> C["Load project from DB"]
+    C --> D["Set project.status = collecting"]
+    D --> E["Resolve timeframe → start_date, end_date"]
+    E --> F{timeframe_type?}
+    F -- last_24_hours --> G["start = now - 24h"]
+    F -- last_7_days --> H["start = now - 7d"]
+    F -- last_30_days --> I["start = now - 30d"]
+    F -- last_90_days --> J["start = now - 90d"]
+    F -- custom --> K["start = project.start_date\nend = project.end_date"]
+    G & H & I & J & K --> L["Loop: for each platform in project.platforms"]
+    L --> M{Which platform?}
+    M -- twitter --> N["call collect_twitter()"]
+    M -- instagram --> O["call collect_instagram()"]
+    M -- google --> P["call collect_google()"]
+    N & O & P --> Q["Loop: for each keyword in project.keywords"]
+    Q --> R["Call Apify actor with keyword + dates"]
+    R --> S["Map response → CollectedData records"]
+    S --> T["Bulk insert into collected_data table"]
+    T --> U{More keywords?}
+    U -- Yes --> Q
+    U -- No --> V{More platforms?}
+    V -- Yes --> L
+    V -- No --> W["Set project.status = completed"]
+    W --> X["Commit & close session"]
+
+    R -- Error --> Y["Log error, continue to next keyword"]
+    Y --> U
+```
+
+### Twitter Collection Flowchart
+
+```mermaid
+flowchart TD
+    A["collect_twitter(keywords, start_date, end_date, project_id)"] --> B["For each keyword"]
+    B --> C["Build search query:\nkeyword since:YYYY-MM-DD until:YYYY-MM-DD"]
+    C --> D["Prepare Apify run_input:\n actor: apify/twitter-scraper\n searchTerms: [query]\n searchMode: live\n maxTweets: 50"]
+    D --> E["Call Apify via asyncio.to_thread()"]
+    E --> F{Apify returns results?}
+    F -- No --> G["Return empty list for this keyword"]
+    F -- Yes --> H["For each tweet in results"]
+    H --> I["Map fields:\n text → content\n url → url\n author.userName → author_username\n likeCount → likes\n retweetCount → shares"]
+    I --> J["Detect post_type: tweet or retweet"]
+    J --> K["Extract hashtags, media URLs"]
+    K --> L["Create CollectedData object"]
+    L --> M{More tweets?}
+    M -- Yes --> H
+    M -- No --> N["Return list of CollectedData objects"]
+```
+
+### Instagram Collection Flowchart
+
+```mermaid
+flowchart TD
+    A["collect_instagram(keywords, start_date, end_date, project_id)"] --> B["For each keyword"]
+    B --> C["Clean keyword: remove # and spaces, lowercase"]
+    C --> D["Prepare Apify run_input:\n actor: apify/instagram-hashtag-scraper\n hashtags: [cleaned_keyword]\n resultsType: recent\n resultsLimit: 50"]
+    D --> E["Call Apify via asyncio.to_thread()"]
+    E --> F{Apify returns results?}
+    F -- No --> G["Return empty list for this keyword"]
+    F -- Yes --> H["For each post in results"]
+    H --> I{Post has timestamp?}
+    I -- Yes --> J{Within date range?}
+    J -- No --> K["Skip this post (date filter)"]
+    J -- Yes --> L["Map fields:\n caption → content\n ownerUsername → author_username\n likesCount → likes\n commentsCount → comments"]
+    I -- No --> L
+    L --> M["Extract media: displayUrl + childPosts"]
+    M --> N["Create CollectedData object"]
+    N --> O{More posts?}
+    O -- Yes --> H
+    O -- No --> P["Return list of CollectedData objects"]
+```
+
+### Google Collection Flowchart
+
+```mermaid
+flowchart TD
+    A["collect_google(keywords, start_date, end_date, project_id)"] --> B["For each keyword"]
+    B --> C["Build search query:\nkeyword after:YYYY-MM-DD before:YYYY-MM-DD"]
+    C --> D["Prepare Apify run_input:\n actor: apify/google-search-scraper\n queries: [query]\n maxPagesPerQuery: 1\n resultsPerPage: 10\n languageCode: en"]
+    D --> E["Call Apify via asyncio.to_thread()"]
+    E --> F{Apify returns results?}
+    F -- No --> G["Return empty list for this keyword"]
+    F -- Yes --> H["For each organic result"]
+    H --> I["Generate platform_post_id = MD5(url)"]
+    I --> J["Map fields:\n title → author_name\n description → content\n url → url\n domain → author_username"]
+    J --> K["Set post_type = search_result"]
+    K --> L["Create CollectedData object"]
+    L --> M{More results?}
+    M -- Yes --> H
+    M -- No --> N["Return list of CollectedData objects"]
 ```
 
 ### Timeframe Resolution
@@ -731,6 +1013,53 @@ Save assistant reply to DB            Save assistant reply to DB
 Return response to client
 ```
 
+### LLM Chat Full Process Flowchart
+
+```mermaid
+flowchart TD
+    A["Client: POST /chat/ with {message, session_id}"]
+    A --> B["Authenticate via JWT"]
+    B --> C["Verify project belongs to user"]
+    C --> D{session_id provided?}
+    D -- No --> E["Create new ChatSession in DB"]
+    D -- Yes --> F["Load existing ChatSession"]
+    E --> G["Save user message to chat_messages"]
+    F --> G
+    G --> H["Load conversation history from DB\n(all previous messages in session)"]
+    H --> I["Build project context"]
+    I --> I1["Load project metadata:\nname, description, keywords, platforms"]
+    I1 --> I2["Query collected_data:\nCOUNT by platform"]
+    I2 --> I3["Load 50 most recent posts:\ncontent preview + engagement metrics"]
+    I3 --> I4["Format context as structured text block"]
+    I4 --> J{GEMINI_API_KEY set?}
+    J -- Yes --> K["Send to Gemini 2.0 Flash:\nsystem_prompt + context + history + message"]
+    K --> L{Gemini response OK?}
+    L -- Yes --> Q["Save assistant reply to chat_messages"]
+    L -- No --> M{GROQ_API_KEY set?}
+    J -- No --> M
+    M -- Yes --> N["Send to Groq Llama 3.3 70B:\ntemp=0.3, max_tokens=1024"]
+    N --> O{Groq response OK?}
+    O -- Yes --> Q
+    O -- No --> P["500 Error: LLM generation failed"]
+    M -- No --> P
+    Q --> R["Return {response, session_id, message_id}"]
+```
+
+### LLM Context Building Flowchart
+
+```mermaid
+flowchart TD
+    A["build_context(project_id)"] --> B["Query project from DB"]
+    B --> C["Format header:\nPROJECT, DESCRIPTION, KEYWORDS, PLATFORMS"]
+    C --> D["Query: COUNT(*) from collected_data\nwhere project_id = ?"]
+    D --> E["Query: COUNT(*) GROUP BY platform"]
+    E --> F["Format PLATFORM BREAKDOWN section"]
+    F --> G["Query: SELECT * from collected_data\nORDER BY collected_at DESC LIMIT 50"]
+    G --> H["Format each post as:\n[platform] @author | content_preview | likes, comments"]
+    H --> I["Combine all sections into\nfinal context string"]
+    I --> J["Return context to LLM caller"]
+```
+
 ### Context Building
 
 The LLM receives project data as a formatted text block:
@@ -797,6 +1126,34 @@ The `/data/stats` endpoint returns pre-aggregated data designed for direct use w
 | `engagement`            | `SUM` and `AVG` on likes, comments, shares, views             |
 | `top_authors`           | `GROUP BY author_username`, `ORDER BY COUNT DESC`, `LIMIT 10` |
 
+### Stats Aggregation Flowchart
+
+```mermaid
+flowchart TD
+    A["Client: GET /data/stats"] --> B["Authenticate via JWT"]
+    B --> C["Verify project belongs to user"]
+    C --> D["Query 1: COUNT(*) → total_posts"]
+    D --> E["Query 2: GROUP BY platform → platform_distribution"]
+    E --> F["Query 3: CAST published_at AS DATE,\nGROUP BY date → daily_trend"]
+    F --> G["Query 4: GROUP BY keyword_matched\n→ keyword_distribution"]
+    G --> H["Query 5: SUM/AVG likes, comments,\nshares, views → engagement"]
+    H --> I["Query 6: GROUP BY author_username,\nORDER BY COUNT DESC LIMIT 10\n→ top_authors"]
+    I --> J["Assemble StatsResponse object"]
+    J --> K["Return JSON — ready for charts"]
+```
+
+### Stats to Frontend Charts Flowchart
+
+```mermaid
+flowchart LR
+    A["GET /data/stats"] --> B["StatsResponse JSON"]
+    B --> C["platform_distribution\n→ Pie / Donut Chart"]
+    B --> D["daily_trend\n→ Line / Area Chart"]
+    B --> E["keyword_distribution\n→ Bar Chart"]
+    B --> F["engagement\n→ Summary Cards"]
+    B --> G["top_authors\n→ Horizontal Bar / Table"]
+```
+
 ---
 
 ## 13. Ngrok Configuration
@@ -846,6 +1203,29 @@ INFO:     Uvicorn running on http://0.0.0.0:8000
 | CORS           | Already set to `allow_origins=["*"]` so any frontend can connect |
 | Rate limits    | Free tier: 20 connections/minute                                 |
 | No code change | Frontend just needs to swap `localhost:8000` with the ngrok URL  |
+
+### Ngrok Tunnel Setup Flowchart
+
+```mermaid
+flowchart TD
+    A["python run.py"] --> B{"settings.USE_NGROK == true?"}
+    B -- No --> C["Skip ngrok — local only"]
+    C --> D["Start Uvicorn on 0.0.0.0:8000"]
+    B -- Yes --> E{"NGROK_AUTH_TOKEN set?"}
+    E -- No --> F["Print warning: no auth token"]
+    F --> D
+    E -- Yes --> G["Import pyngrok"]
+    G --> H["ngrok.set_auth_token(token)"]
+    H --> I["tunnel = ngrok.connect(8000)"]
+    I --> J{"Tunnel created successfully?"}
+    J -- No --> K["Print error, continue without tunnel"]
+    K --> D
+    J -- Yes --> L["Extract public URL from tunnel"]
+    L --> M["Print banner:\n NGROK PUBLIC URL: https://xxxx.ngrok-free.app\n API Docs: https://xxxx.ngrok-free.app/docs"]
+    M --> D
+    D --> N["Server running — ready for requests"]
+    N --> O["Frontend dev uses ngrok URL\n instead of localhost:8000"]
+```
 
 ---
 

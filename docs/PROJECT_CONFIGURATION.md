@@ -33,16 +33,16 @@
 
 ### Core Capabilities
 
-| Feature | Description |
-|---------|-------------|
-| **Multi-platform data collection** | Scrape Twitter, Instagram, and Google via Apify actors |
-| **Keyword-based monitoring** | Multiple keywords per project — data collected for ALL keywords |
-| **Flexible timeframes** | Preset (24h, 7d, 30d, 90d) or custom date range |
-| **Background processing** | Data collection runs in background via FastAPI BackgroundTasks |
-| **Chart-ready statistics** | Stats endpoint returns pre-aggregated data for frontend charts |
-| **AI-powered chat** | LLM chatbot with project data as context (Gemini primary, Groq fallback) |
-| **User isolation** | Each user only sees their own projects and data |
-| **Ngrok tunneling** | Expose local backend for frontend developer access |
+| Feature                            | Description                                                              |
+| ---------------------------------- | ------------------------------------------------------------------------ |
+| **Multi-platform data collection** | Scrape Twitter, Instagram, and Google via Apify actors                   |
+| **Keyword-based monitoring**       | Multiple keywords per project — data collected for ALL keywords          |
+| **Flexible timeframes**            | Preset (24h, 7d, 30d, 90d) or custom date range                          |
+| **Background processing**          | Data collection runs in background via FastAPI BackgroundTasks           |
+| **Chart-ready statistics**         | Stats endpoint returns pre-aggregated data for frontend charts           |
+| **AI-powered chat**                | LLM chatbot with project data as context (Gemini primary, Groq fallback) |
+| **User isolation**                 | Each user only sees their own projects and data                          |
+| **Ngrok tunneling**                | Expose local backend for frontend developer access                       |
 
 ---
 
@@ -97,58 +97,58 @@
 
 ### Backend Framework
 
-| Component | Technology | Version | Purpose |
-|-----------|-----------|---------|---------|
-| Web Framework | FastAPI | 0.115.0 | Async Python API framework |
-| ASGI Server | Uvicorn | 0.30.0 | High-performance async server |
-| Python | Python | 3.11+ | Runtime (requires `str \| None` union syntax) |
+| Component     | Technology | Version | Purpose                                       |
+| ------------- | ---------- | ------- | --------------------------------------------- |
+| Web Framework | FastAPI    | 0.115.0 | Async Python API framework                    |
+| ASGI Server   | Uvicorn    | 0.30.0  | High-performance async server                 |
+| Python        | Python     | 3.11+   | Runtime (requires `str \| None` union syntax) |
 
 ### Database
 
-| Component | Technology | Version | Purpose |
-|-----------|-----------|---------|---------|
-| Database | PostgreSQL | 16 (Alpine) | Primary data store |
-| ORM | SQLAlchemy | 2.0.35 | Async ORM with mapped_column style |
-| Driver | asyncpg | 0.30.0 | Async PostgreSQL driver |
-| Container | Docker Compose | 3.8 | PostgreSQL containerization |
+| Component | Technology     | Version     | Purpose                            |
+| --------- | -------------- | ----------- | ---------------------------------- |
+| Database  | PostgreSQL     | 16 (Alpine) | Primary data store                 |
+| ORM       | SQLAlchemy     | 2.0.35      | Async ORM with mapped_column style |
+| Driver    | asyncpg        | 0.30.0      | Async PostgreSQL driver            |
+| Container | Docker Compose | 3.8         | PostgreSQL containerization        |
 
 ### Authentication
 
-| Component | Technology | Version | Purpose |
-|-----------|-----------|---------|---------|
-| JWT | python-jose | 3.3.0 | Token creation & verification |
-| Hashing | passlib (bcrypt) | 1.7.4 | Password hashing |
-| Form parsing | python-multipart | 0.0.12 | OAuth2 form data parsing |
+| Component    | Technology       | Version | Purpose                       |
+| ------------ | ---------------- | ------- | ----------------------------- |
+| JWT          | python-jose      | 3.3.0   | Token creation & verification |
+| Hashing      | passlib (bcrypt) | 1.7.4   | Password hashing              |
+| Form parsing | python-multipart | 0.0.12  | OAuth2 form data parsing      |
 
 ### Data Collection
 
-| Component | Technology | Version | Purpose |
-|-----------|-----------|---------|---------|
-| API Client | apify-client | 1.8.0 | Call Apify cloud actors |
-| HTTP Client | httpx | 0.27.0 | Async HTTP requests |
-| Account | Apify Free Tier | — | $5/month shared credits for all 3 platforms |
+| Component   | Technology      | Version | Purpose                                     |
+| ----------- | --------------- | ------- | ------------------------------------------- |
+| API Client  | apify-client    | 1.8.0   | Call Apify cloud actors                     |
+| HTTP Client | httpx           | 0.27.0  | Async HTTP requests                         |
+| Account     | Apify Free Tier | —       | $5/month shared credits for all 3 platforms |
 
 ### Apify Actors Used
 
-| Platform | Actor ID | Data Source |
-|----------|----------|-------------|
-| Twitter/X | `apify/twitter-scraper` | Tweet search with date operators |
-| Instagram | `apify/instagram-hashtag-scraper` | Hashtag-based post scraping |
-| Google | `apify/google-search-scraper` | Web search results |
+| Platform  | Actor ID                          | Data Source                      |
+| --------- | --------------------------------- | -------------------------------- |
+| Twitter/X | `apify/twitter-scraper`           | Tweet search with date operators |
+| Instagram | `apify/instagram-hashtag-scraper` | Hashtag-based post scraping      |
+| Google    | `apify/google-search-scraper`     | Web search results               |
 
 ### LLM Integration
 
-| Component | Technology | Version | Purpose |
-|-----------|-----------|---------|---------|
-| Primary LLM | Google Gemini 2.0 Flash | google-generativeai 0.8.0 | Free chat AI |
-| Fallback LLM | Groq (Llama 3.3 70B) | groq 0.11.0 | Free fallback AI |
+| Component    | Technology              | Version                   | Purpose          |
+| ------------ | ----------------------- | ------------------------- | ---------------- |
+| Primary LLM  | Google Gemini 2.0 Flash | google-generativeai 0.8.0 | Free chat AI     |
+| Fallback LLM | Groq (Llama 3.3 70B)    | groq 0.11.0               | Free fallback AI |
 
 ### Configuration & Utilities
 
-| Component | Technology | Version | Purpose |
-|-----------|-----------|---------|---------|
-| Settings | pydantic-settings | 2.5.0 | Type-safe .env loading |
-| Tunneling | pyngrok | 7.2.0 | Expose local server via ngrok |
+| Component | Technology        | Version | Purpose                       |
+| --------- | ----------------- | ------- | ----------------------------- |
+| Settings  | pydantic-settings | 2.5.0   | Type-safe .env loading        |
+| Tunneling | pyngrok           | 7.2.0   | Expose local server via ngrok |
 
 ---
 
@@ -213,17 +213,17 @@ TALKWATCH-MVP/
 
 ### File Count Summary
 
-| Category | Files |
-|----------|-------|
+| Category       | Files                                          |
+| -------------- | ---------------------------------------------- |
 | Infrastructure | 3 (docker-compose, requirements, .env.example) |
-| Entry points | 2 (run.py, main.py) |
-| Config/DB | 2 (config.py, database.py) |
-| Models | 4 + __init__ |
-| Schemas | 4 + __init__ |
-| Routers | 4 + __init__ |
-| Services | 5 + __init__ |
-| Utils | 1 + __init__ |
-| **Total** | **~32 files** |
+| Entry points   | 2 (run.py, main.py)                            |
+| Config/DB      | 2 (config.py, database.py)                     |
+| Models         | 4 + **init**                                   |
+| Schemas        | 4 + **init**                                   |
+| Routers        | 4 + **init**                                   |
+| Services       | 5 + **init**                                   |
+| Utils          | 1 + **init**                                   |
+| **Total**      | **~32 files**                                  |
 
 ---
 
@@ -254,20 +254,20 @@ USE_NGROK=false
 
 ### Variable Reference
 
-| Variable | Required | Default | Description |
-|----------|----------|---------|-------------|
-| `DATABASE_URL` | Yes | `postgresql+asyncpg://talkwatch:talkwatch123@localhost:5432/talkwatch_db` | PostgreSQL async connection string |
-| `JWT_SECRET_KEY` | Yes | `change-this-secret-key` | Secret for signing JWT tokens — **must change in production** |
-| `JWT_ALGORITHM` | No | `HS256` | JWT signing algorithm |
-| `JWT_EXPIRE_MINUTES` | No | `1440` (24 hours) | Token expiry duration in minutes |
-| `APIFY_API_TOKEN` | Yes* | `""` | Apify API token from console.apify.com — required for data collection |
-| `GEMINI_API_KEY` | Yes** | `""` | Google Gemini API key — for LLM chat |
-| `GROQ_API_KEY` | Yes** | `""` | Groq API key — fallback LLM |
-| `NGROK_AUTH_TOKEN` | No | `""` | Ngrok auth token for tunneling |
-| `USE_NGROK` | No | `false` | Set `true` to enable ngrok tunnel on startup |
+| Variable             | Required | Default                                                                   | Description                                                           |
+| -------------------- | -------- | ------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| `DATABASE_URL`       | Yes      | `postgresql+asyncpg://talkwatch:talkwatch123@localhost:5432/talkwatch_db` | PostgreSQL async connection string                                    |
+| `JWT_SECRET_KEY`     | Yes      | `change-this-secret-key`                                                  | Secret for signing JWT tokens — **must change in production**         |
+| `JWT_ALGORITHM`      | No       | `HS256`                                                                   | JWT signing algorithm                                                 |
+| `JWT_EXPIRE_MINUTES` | No       | `1440` (24 hours)                                                         | Token expiry duration in minutes                                      |
+| `APIFY_API_TOKEN`    | Yes\*    | `""`                                                                      | Apify API token from console.apify.com — required for data collection |
+| `GEMINI_API_KEY`     | Yes\*\*  | `""`                                                                      | Google Gemini API key — for LLM chat                                  |
+| `GROQ_API_KEY`       | Yes\*\*  | `""`                                                                      | Groq API key — fallback LLM                                           |
+| `NGROK_AUTH_TOKEN`   | No       | `""`                                                                      | Ngrok auth token for tunneling                                        |
+| `USE_NGROK`          | No       | `false`                                                                   | Set `true` to enable ngrok tunnel on startup                          |
 
-> *Required for data collection to work.
-> **At least one LLM key required for chat to work.
+> \*Required for data collection to work.
+> \*\*At least one LLM key required for chat to work.
 
 ### Settings Loader (`app/config.py`)
 
@@ -304,15 +304,15 @@ services:
       - postgres_data:/var/lib/postgresql/data
 ```
 
-| Setting | Value |
-|---------|-------|
-| Image | `postgres:16-alpine` (lightweight) |
-| Container name | `talkwatch_db` |
-| User | `talkwatch` |
-| Password | `talkwatch123` |
-| Database | `talkwatch_db` |
-| Host port | `5432` |
-| Data persistence | Named volume `postgres_data` |
+| Setting          | Value                              |
+| ---------------- | ---------------------------------- |
+| Image            | `postgres:16-alpine` (lightweight) |
+| Container name   | `talkwatch_db`                     |
+| User             | `talkwatch`                        |
+| Password         | `talkwatch123`                     |
+| Database         | `talkwatch_db`                     |
+| Host port        | `5432`                             |
+| Data persistence | Named volume `postgres_data`       |
 
 ### Connection String
 
@@ -320,14 +320,14 @@ services:
 postgresql+asyncpg://talkwatch:talkwatch123@localhost:5432/talkwatch_db
 ```
 
-| Part | Value |
-|------|-------|
-| Driver | `postgresql+asyncpg` (async) |
-| User | `talkwatch` |
-| Password | `talkwatch123` |
-| Host | `localhost` |
-| Port | `5432` |
-| Database | `talkwatch_db` |
+| Part     | Value                        |
+| -------- | ---------------------------- |
+| Driver   | `postgresql+asyncpg` (async) |
+| User     | `talkwatch`                  |
+| Password | `talkwatch123`               |
+| Host     | `localhost`                  |
+| Port     | `5432`                       |
+| Database | `talkwatch_db`               |
 
 ### SQLAlchemy Configuration (`app/database.py`)
 
@@ -346,72 +346,72 @@ AsyncSessionLocal = async_sessionmaker(engine, class_=AsyncSession, expire_on_co
 
 ### Table: `users`
 
-| Column | Type | Constraints | Description |
-|--------|------|-------------|-------------|
-| `id` | `String(36)` | PRIMARY KEY, UUID | Auto-generated UUID |
-| `username` | `String(50)` | UNIQUE, NOT NULL, INDEX | Login identifier |
-| `hashed_password` | `String(255)` | NOT NULL | bcrypt hash |
-| `is_active` | `Boolean` | DEFAULT `true` | Account status |
-| `created_at` | `DateTime(tz)` | DEFAULT `now()` | Registration timestamp |
+| Column            | Type           | Constraints             | Description            |
+| ----------------- | -------------- | ----------------------- | ---------------------- |
+| `id`              | `String(36)`   | PRIMARY KEY, UUID       | Auto-generated UUID    |
+| `username`        | `String(50)`   | UNIQUE, NOT NULL, INDEX | Login identifier       |
+| `hashed_password` | `String(255)`  | NOT NULL                | bcrypt hash            |
+| `is_active`       | `Boolean`      | DEFAULT `true`          | Account status         |
+| `created_at`      | `DateTime(tz)` | DEFAULT `now()`         | Registration timestamp |
 
 ### Table: `projects`
 
-| Column | Type | Constraints | Description |
-|--------|------|-------------|-------------|
-| `id` | `String(36)` | PRIMARY KEY, UUID | Auto-generated UUID |
-| `user_id` | `String(36)` | FK → `users.id`, CASCADE | Project owner |
-| `name` | `String(200)` | NOT NULL | Project name |
-| `description` | `Text` | NULLABLE | Optional description |
-| `keywords` | `JSON` | DEFAULT `[]` | List of search keywords |
-| `platforms` | `JSON` | DEFAULT `[]` | List of platforms to scrape |
-| `timeframe_type` | `String(20)` | NOT NULL | `last_24_hours`, `last_7_days`, `last_30_days`, `last_90_days`, or `custom` |
-| `start_date` | `Date` | NULLABLE | Custom range start (only for `custom`) |
-| `end_date` | `Date` | NULLABLE | Custom range end (only for `custom`) |
-| `status` | `String(20)` | DEFAULT `pending` | `pending`, `collecting`, `completed`, `failed` |
-| `created_at` | `DateTime(tz)` | DEFAULT `now()` | Creation timestamp |
+| Column           | Type           | Constraints              | Description                                                                 |
+| ---------------- | -------------- | ------------------------ | --------------------------------------------------------------------------- |
+| `id`             | `String(36)`   | PRIMARY KEY, UUID        | Auto-generated UUID                                                         |
+| `user_id`        | `String(36)`   | FK → `users.id`, CASCADE | Project owner                                                               |
+| `name`           | `String(200)`  | NOT NULL                 | Project name                                                                |
+| `description`    | `Text`         | NULLABLE                 | Optional description                                                        |
+| `keywords`       | `JSON`         | DEFAULT `[]`             | List of search keywords                                                     |
+| `platforms`      | `JSON`         | DEFAULT `[]`             | List of platforms to scrape                                                 |
+| `timeframe_type` | `String(20)`   | NOT NULL                 | `last_24_hours`, `last_7_days`, `last_30_days`, `last_90_days`, or `custom` |
+| `start_date`     | `Date`         | NULLABLE                 | Custom range start (only for `custom`)                                      |
+| `end_date`       | `Date`         | NULLABLE                 | Custom range end (only for `custom`)                                        |
+| `status`         | `String(20)`   | DEFAULT `pending`        | `pending`, `collecting`, `completed`, `failed`                              |
+| `created_at`     | `DateTime(tz)` | DEFAULT `now()`          | Creation timestamp                                                          |
 
 ### Table: `collected_data`
 
-| Column | Type | Constraints | Description |
-|--------|------|-------------|-------------|
-| `id` | `String(36)` | PRIMARY KEY, UUID | Auto-generated UUID |
-| `project_id` | `String(36)` | FK → `projects.id`, CASCADE, INDEX | Parent project |
-| `platform` | `String(20)` | NOT NULL, INDEX | `twitter`, `instagram`, or `google` |
-| `platform_post_id` | `String(255)` | NULLABLE | Original post ID from platform |
-| `content` | `Text` | NULLABLE | Post text / search description |
-| `url` | `String(1000)` | NULLABLE | Link to original content |
-| `media_urls` | `JSON` | DEFAULT `[]` | List of image/video URLs |
-| `post_type` | `String(50)` | NULLABLE | `tweet`, `retweet`, `post`, `search_result` |
-| `author_username` | `String(255)` | NULLABLE, INDEX | Author handle / domain |
-| `author_name` | `String(255)` | NULLABLE | Display name / page title |
-| `author_avatar` | `String(1000)` | NULLABLE | Profile picture URL |
-| `likes` | `Integer` | DEFAULT `0` | Like count |
-| `comments` | `Integer` | DEFAULT `0` | Comment/reply count |
-| `shares` | `Integer` | DEFAULT `0` | Retweet/share count |
-| `views` | `Integer` | DEFAULT `0` | View count |
-| `hashtags` | `JSON` | DEFAULT `[]` | List of hashtags |
-| `keyword_matched` | `String(255)` | NULLABLE, INDEX | Which keyword matched this result |
-| `published_at` | `DateTime(tz)` | NULLABLE | When the content was published |
-| `collected_at` | `DateTime(tz)` | DEFAULT `now()` | When we scraped it |
+| Column             | Type           | Constraints                        | Description                                 |
+| ------------------ | -------------- | ---------------------------------- | ------------------------------------------- |
+| `id`               | `String(36)`   | PRIMARY KEY, UUID                  | Auto-generated UUID                         |
+| `project_id`       | `String(36)`   | FK → `projects.id`, CASCADE, INDEX | Parent project                              |
+| `platform`         | `String(20)`   | NOT NULL, INDEX                    | `twitter`, `instagram`, or `google`         |
+| `platform_post_id` | `String(255)`  | NULLABLE                           | Original post ID from platform              |
+| `content`          | `Text`         | NULLABLE                           | Post text / search description              |
+| `url`              | `String(1000)` | NULLABLE                           | Link to original content                    |
+| `media_urls`       | `JSON`         | DEFAULT `[]`                       | List of image/video URLs                    |
+| `post_type`        | `String(50)`   | NULLABLE                           | `tweet`, `retweet`, `post`, `search_result` |
+| `author_username`  | `String(255)`  | NULLABLE, INDEX                    | Author handle / domain                      |
+| `author_name`      | `String(255)`  | NULLABLE                           | Display name / page title                   |
+| `author_avatar`    | `String(1000)` | NULLABLE                           | Profile picture URL                         |
+| `likes`            | `Integer`      | DEFAULT `0`                        | Like count                                  |
+| `comments`         | `Integer`      | DEFAULT `0`                        | Comment/reply count                         |
+| `shares`           | `Integer`      | DEFAULT `0`                        | Retweet/share count                         |
+| `views`            | `Integer`      | DEFAULT `0`                        | View count                                  |
+| `hashtags`         | `JSON`         | DEFAULT `[]`                       | List of hashtags                            |
+| `keyword_matched`  | `String(255)`  | NULLABLE, INDEX                    | Which keyword matched this result           |
+| `published_at`     | `DateTime(tz)` | NULLABLE                           | When the content was published              |
+| `collected_at`     | `DateTime(tz)` | DEFAULT `now()`                    | When we scraped it                          |
 
 ### Table: `chat_sessions`
 
-| Column | Type | Constraints | Description |
-|--------|------|-------------|-------------|
-| `id` | `String(36)` | PRIMARY KEY, UUID | Auto-generated UUID |
-| `project_id` | `String(36)` | FK → `projects.id`, CASCADE | Associated project |
-| `user_id` | `String(36)` | FK → `users.id`, CASCADE | Session owner |
-| `created_at` | `DateTime(tz)` | DEFAULT `now()` | Session start timestamp |
+| Column       | Type           | Constraints                 | Description             |
+| ------------ | -------------- | --------------------------- | ----------------------- |
+| `id`         | `String(36)`   | PRIMARY KEY, UUID           | Auto-generated UUID     |
+| `project_id` | `String(36)`   | FK → `projects.id`, CASCADE | Associated project      |
+| `user_id`    | `String(36)`   | FK → `users.id`, CASCADE    | Session owner           |
+| `created_at` | `DateTime(tz)` | DEFAULT `now()`             | Session start timestamp |
 
 ### Table: `chat_messages`
 
-| Column | Type | Constraints | Description |
-|--------|------|-------------|-------------|
-| `id` | `String(36)` | PRIMARY KEY, UUID | Auto-generated UUID |
-| `session_id` | `String(36)` | FK → `chat_sessions.id`, CASCADE | Parent session |
-| `role` | `String(20)` | NOT NULL | `user` or `assistant` |
-| `content` | `Text` | NOT NULL | Message text |
-| `created_at` | `DateTime(tz)` | DEFAULT `now()` | Message timestamp |
+| Column       | Type           | Constraints                      | Description           |
+| ------------ | -------------- | -------------------------------- | --------------------- |
+| `id`         | `String(36)`   | PRIMARY KEY, UUID                | Auto-generated UUID   |
+| `session_id` | `String(36)`   | FK → `chat_sessions.id`, CASCADE | Parent session        |
+| `role`       | `String(20)`   | NOT NULL                         | `user` or `assistant` |
+| `content`    | `Text`         | NOT NULL                         | Message text          |
+| `created_at` | `DateTime(tz)` | DEFAULT `now()`                  | Message timestamp     |
 
 ### Relationships
 
@@ -447,28 +447,30 @@ users ──┬── 1:N ──► projects ──┬── 1:N ──► colle
 
 ### JWT Token
 
-| Property | Value |
-|----------|-------|
-| Algorithm | HS256 |
-| Expiry | 24 hours (1440 minutes) |
-| Payload | `{ "sub": "<user_uuid>", "exp": <timestamp> }` |
-| Header format | `Authorization: Bearer <token>` |
+| Property      | Value                                          |
+| ------------- | ---------------------------------------------- |
+| Algorithm     | HS256                                          |
+| Expiry        | 24 hours (1440 minutes)                        |
+| Payload       | `{ "sub": "<user_uuid>", "exp": <timestamp> }` |
+| Header format | `Authorization: Bearer <token>`                |
 
 ### Validation Rules
 
-| Field | Rule |
-|-------|------|
+| Field      | Rule                    |
+| ---------- | ----------------------- |
 | `username` | 3–50 characters, unique |
-| `password` | Minimum 6 characters |
+| `password` | Minimum 6 characters    |
 
 ### Auth Dependency
 
 All protected endpoints use:
+
 ```python
 current_user: User = Depends(get_current_user)
 ```
 
 This dependency:
+
 1. Extracts the Bearer token from the `Authorization` header
 2. Decodes the JWT, extracts the `sub` (user ID)
 3. Queries the database for the user
@@ -483,27 +485,27 @@ This dependency:
 
 ### Health Check
 
-| Method | Path | Auth | Description |
-|--------|------|------|-------------|
-| GET | `/` | No | Returns `{"message": "TalkWatch API is running"}` |
+| Method | Path | Auth | Description                                       |
+| ------ | ---- | ---- | ------------------------------------------------- |
+| GET    | `/`  | No   | Returns `{"message": "TalkWatch API is running"}` |
 
 ### Authentication (`/api/auth`)
 
-| Method | Path | Auth | Request Body | Response |
-|--------|------|------|-------------|----------|
-| POST | `/api/auth/signup` | No | `{ "username": "str", "password": "str" }` | `201` → `{ "access_token", "token_type", "user" }` |
-| POST | `/api/auth/login` | No | `{ "username": "str", "password": "str" }` | `200` → `{ "access_token", "token_type", "user" }` |
-| GET | `/api/auth/me` | Bearer | — | `200` → `{ "id", "username", "is_active" }` |
+| Method | Path               | Auth   | Request Body                               | Response                                           |
+| ------ | ------------------ | ------ | ------------------------------------------ | -------------------------------------------------- |
+| POST   | `/api/auth/signup` | No     | `{ "username": "str", "password": "str" }` | `201` → `{ "access_token", "token_type", "user" }` |
+| POST   | `/api/auth/login`  | No     | `{ "username": "str", "password": "str" }` | `200` → `{ "access_token", "token_type", "user" }` |
+| GET    | `/api/auth/me`     | Bearer | —                                          | `200` → `{ "id", "username", "is_active" }`        |
 
 ### Projects (`/api/projects`)
 
-| Method | Path | Auth | Description |
-|--------|------|------|-------------|
-| POST | `/api/projects/` | Bearer | Create project + trigger background collection |
-| GET | `/api/projects/` | Bearer | List all projects for current user |
-| GET | `/api/projects/{id}` | Bearer | Get single project details |
-| DELETE | `/api/projects/{id}` | Bearer | Delete project + all its data |
-| POST | `/api/projects/{id}/collect` | Bearer | Re-trigger data collection |
+| Method | Path                         | Auth   | Description                                    |
+| ------ | ---------------------------- | ------ | ---------------------------------------------- |
+| POST   | `/api/projects/`             | Bearer | Create project + trigger background collection |
+| GET    | `/api/projects/`             | Bearer | List all projects for current user             |
+| GET    | `/api/projects/{id}`         | Bearer | Get single project details                     |
+| DELETE | `/api/projects/{id}`         | Bearer | Delete project + all its data                  |
+| POST   | `/api/projects/{id}/collect` | Bearer | Re-trigger data collection                     |
 
 #### Project Create Body
 
@@ -521,29 +523,29 @@ This dependency:
 
 #### Validation Rules
 
-| Field | Rule |
-|-------|------|
-| `name` | Required string |
-| `keywords` | Non-empty list, each keyword trimmed |
-| `platforms` | Non-empty list, only `twitter`, `instagram`, `google` allowed |
-| `timeframe_type` | One of: `last_24_hours`, `last_7_days`, `last_30_days`, `last_90_days`, `custom` |
-| `start_date` / `end_date` | Required only when `timeframe_type = "custom"`, start must be before end |
+| Field                     | Rule                                                                             |
+| ------------------------- | -------------------------------------------------------------------------------- |
+| `name`                    | Required string                                                                  |
+| `keywords`                | Non-empty list, each keyword trimmed                                             |
+| `platforms`               | Non-empty list, only `twitter`, `instagram`, `google` allowed                    |
+| `timeframe_type`          | One of: `last_24_hours`, `last_7_days`, `last_30_days`, `last_90_days`, `custom` |
+| `start_date` / `end_date` | Required only when `timeframe_type = "custom"`, start must be before end         |
 
 ### Data (`/api/projects/{project_id}/data`)
 
-| Method | Path | Auth | Params | Description |
-|--------|------|------|--------|-------------|
-| GET | `/data/` | Bearer | `page`, `page_size`, `platform`, `keyword` | Paginated collected data with optional filters |
-| GET | `/data/stats` | Bearer | — | Aggregated statistics for charts |
+| Method | Path          | Auth   | Params                                     | Description                                    |
+| ------ | ------------- | ------ | ------------------------------------------ | ---------------------------------------------- |
+| GET    | `/data/`      | Bearer | `page`, `page_size`, `platform`, `keyword` | Paginated collected data with optional filters |
+| GET    | `/data/stats` | Bearer | —                                          | Aggregated statistics for charts               |
 
 #### Query Parameters for `/data/`
 
-| Param | Type | Default | Range | Description |
-|-------|------|---------|-------|-------------|
-| `page` | int | 1 | ≥ 1 | Page number |
-| `page_size` | int | 20 | 1–100 | Items per page |
-| `platform` | string | null | `twitter`/`instagram`/`google` | Filter by platform |
-| `keyword` | string | null | — | Filter by matched keyword |
+| Param       | Type   | Default | Range                          | Description               |
+| ----------- | ------ | ------- | ------------------------------ | ------------------------- |
+| `page`      | int    | 1       | ≥ 1                            | Page number               |
+| `page_size` | int    | 20      | 1–100                          | Items per page            |
+| `platform`  | string | null    | `twitter`/`instagram`/`google` | Filter by platform        |
+| `keyword`   | string | null    | —                              | Filter by matched keyword |
 
 #### Stats Response Structure (for charts)
 
@@ -571,20 +573,18 @@ This dependency:
     "avg_likes": 36.0,
     "avg_comments": 5.3
   },
-  "top_authors": [
-    { "username": "techcrunch", "count": 8, "total_likes": 450 }
-  ]
+  "top_authors": [{ "username": "techcrunch", "count": 8, "total_likes": 450 }]
 }
 ```
 
 ### Chat (`/api/projects/{project_id}/chat`)
 
-| Method | Path | Auth | Description |
-|--------|------|------|-------------|
-| POST | `/chat/` | Bearer | Send message → get LLM reply |
-| GET | `/chat/sessions` | Bearer | List chat sessions for project |
-| GET | `/chat/sessions/{sid}` | Bearer | Get full message history |
-| DELETE | `/chat/sessions/{sid}` | Bearer | Delete chat session |
+| Method | Path                   | Auth   | Description                    |
+| ------ | ---------------------- | ------ | ------------------------------ |
+| POST   | `/chat/`               | Bearer | Send message → get LLM reply   |
+| GET    | `/chat/sessions`       | Bearer | List chat sessions for project |
+| GET    | `/chat/sessions/{sid}` | Bearer | Get full message history       |
+| DELETE | `/chat/sessions/{sid}` | Bearer | Delete chat session            |
 
 #### Send Message Body
 
@@ -634,51 +634,51 @@ POST /api/projects/  ──► Save to DB  ──► BackgroundTasks.add_task(ru
 
 ### Timeframe Resolution
 
-| `timeframe_type` | Date Range Calculation |
-|-------------------|----------------------|
-| `last_24_hours` | `now - 24 hours` → `now` |
-| `last_7_days` | `now - 7 days` → `now` |
-| `last_30_days` | `now - 30 days` → `now` |
-| `last_90_days` | `now - 90 days` → `now` |
-| `custom` | `start_date 00:00:00 UTC` → `end_date 23:59:59 UTC` |
+| `timeframe_type` | Date Range Calculation                              |
+| ---------------- | --------------------------------------------------- |
+| `last_24_hours`  | `now - 24 hours` → `now`                            |
+| `last_7_days`    | `now - 7 days` → `now`                              |
+| `last_30_days`   | `now - 30 days` → `now`                             |
+| `last_90_days`   | `now - 90 days` → `now`                             |
+| `custom`         | `start_date 00:00:00 UTC` → `end_date 23:59:59 UTC` |
 
 ### Platform-Specific Details
 
 #### Twitter (`apify/twitter-scraper`)
 
-| Setting | Value |
-|---------|-------|
-| Actor | `apify/twitter-scraper` |
-| Search mode | `live` |
-| Max tweets/keyword | 50 |
-| Date filtering | Built into search query: `keyword since:YYYY-MM-DD until:YYYY-MM-DD` |
-| Fields mapped | text, url, media, author (userName, name, profilePicture), likeCount, replyCount, retweetCount, viewCount, hashtags |
-| Post types | `tweet` or `retweet` |
+| Setting            | Value                                                                                                               |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------- |
+| Actor              | `apify/twitter-scraper`                                                                                             |
+| Search mode        | `live`                                                                                                              |
+| Max tweets/keyword | 50                                                                                                                  |
+| Date filtering     | Built into search query: `keyword since:YYYY-MM-DD until:YYYY-MM-DD`                                                |
+| Fields mapped      | text, url, media, author (userName, name, profilePicture), likeCount, replyCount, retweetCount, viewCount, hashtags |
+| Post types         | `tweet` or `retweet`                                                                                                |
 
 #### Instagram (`apify/instagram-hashtag-scraper`)
 
-| Setting | Value |
-|---------|-------|
-| Actor | `apify/instagram-hashtag-scraper` |
-| Results type | `recent` |
-| Results limit/keyword | 50 |
-| Date filtering | Post-collection filter (Apify doesn't support date params for hashtag scraping) |
-| Keyword handling | Keyword stripped of `#` and spaces, lowercased |
-| Fields mapped | caption, url, displayUrl, childPosts, type, ownerUsername, ownerFullName, likesCount, commentsCount, videoViewCount, hashtags |
-| Post types | Original `type` field from Instagram (e.g., `Image`, `Video`, `Sidecar`) |
+| Setting               | Value                                                                                                                         |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Actor                 | `apify/instagram-hashtag-scraper`                                                                                             |
+| Results type          | `recent`                                                                                                                      |
+| Results limit/keyword | 50                                                                                                                            |
+| Date filtering        | Post-collection filter (Apify doesn't support date params for hashtag scraping)                                               |
+| Keyword handling      | Keyword stripped of `#` and spaces, lowercased                                                                                |
+| Fields mapped         | caption, url, displayUrl, childPosts, type, ownerUsername, ownerFullName, likesCount, commentsCount, videoViewCount, hashtags |
+| Post types            | Original `type` field from Instagram (e.g., `Image`, `Video`, `Sidecar`)                                                      |
 
 #### Google (`apify/google-search-scraper`)
 
-| Setting | Value |
-|---------|-------|
-| Actor | `apify/google-search-scraper` |
-| Max pages/keyword | 1 |
-| Results per page | 10 |
-| Language | `en` |
-| Date filtering | Built into query: `keyword after:YYYY-MM-DD before:YYYY-MM-DD` |
-| Fields mapped | title → `author_name`, description → `content`, url, domain → `author_username` |
-| Post type | Always `search_result` |
-| ID generation | MD5 hash of URL |
+| Setting           | Value                                                                           |
+| ----------------- | ------------------------------------------------------------------------------- |
+| Actor             | `apify/google-search-scraper`                                                   |
+| Max pages/keyword | 1                                                                               |
+| Results per page  | 10                                                                              |
+| Language          | `en`                                                                            |
+| Date filtering    | Built into query: `keyword after:YYYY-MM-DD before:YYYY-MM-DD`                  |
+| Fields mapped     | title → `author_name`, description → `content`, url, domain → `author_username` |
+| Post type         | Always `search_result`                                                          |
+| ID generation     | MD5 hash of URL                                                                 |
 
 ### Apify Integration Pattern
 
@@ -696,11 +696,11 @@ items = await asyncio.to_thread(_run)
 
 ### Apify Free Tier Budget
 
-| Resource | Limit |
-|----------|-------|
-| Monthly credits | $5.00 |
-| Account | Single account for all 3 platforms |
-| Credit pool | Shared — all actors draw from the same $5 |
+| Resource        | Limit                                     |
+| --------------- | ----------------------------------------- |
+| Monthly credits | $5.00                                     |
+| Account         | Single account for all 3 platforms        |
+| Credit pool     | Shared — all actors draw from the same $5 |
 
 ---
 
@@ -759,10 +759,10 @@ SAMPLE DATA (most recent):
 
 ### LLM Provider Configuration
 
-| Provider | Model | Temperature | Max Tokens |
-|----------|-------|-------------|------------|
-| Gemini | `gemini-2.0-flash` | — (default) | — (default) |
-| Groq | `llama-3.3-70b-versatile` | 0.3 | 1024 |
+| Provider | Model                     | Temperature | Max Tokens  |
+| -------- | ------------------------- | ----------- | ----------- |
+| Gemini   | `gemini-2.0-flash`        | — (default) | — (default) |
+| Groq     | `llama-3.3-70b-versatile` | 0.3         | 1024        |
 
 ### Fallback Strategy
 
@@ -778,24 +778,24 @@ The `/data/stats` endpoint returns pre-aggregated data designed for direct use w
 
 ### Stat Types & Suggested Chart Types
 
-| Data | Schema | Suggested Chart |
-|------|--------|-----------------|
-| `platform_distribution` | `[{ name, value }]` | Pie chart / Donut chart |
-| `daily_trend` | `[{ date, count }]` | Line chart / Area chart |
-| `keyword_distribution` | `[{ name, value }]` | Bar chart / Pie chart |
-| `engagement` | `{ total_likes, total_comments, total_shares, total_views, avg_likes, avg_comments }` | Summary cards / Bar chart |
-| `top_authors` | `[{ username, count, total_likes }]` | Horizontal bar chart / Table |
+| Data                    | Schema                                                                                | Suggested Chart              |
+| ----------------------- | ------------------------------------------------------------------------------------- | ---------------------------- |
+| `platform_distribution` | `[{ name, value }]`                                                                   | Pie chart / Donut chart      |
+| `daily_trend`           | `[{ date, count }]`                                                                   | Line chart / Area chart      |
+| `keyword_distribution`  | `[{ name, value }]`                                                                   | Bar chart / Pie chart        |
+| `engagement`            | `{ total_likes, total_comments, total_shares, total_views, avg_likes, avg_comments }` | Summary cards / Bar chart    |
+| `top_authors`           | `[{ username, count, total_likes }]`                                                  | Horizontal bar chart / Table |
 
 ### SQL Queries Behind Stats
 
-| Stat | SQL Operation |
-|------|--------------|
-| `total_posts` | `COUNT(*)` where `project_id = ?` |
-| `platform_distribution` | `GROUP BY platform` with `COUNT` |
-| `daily_trend` | `CAST(published_at AS DATE)`, `GROUP BY`, `ORDER BY` day |
-| `keyword_distribution` | `GROUP BY keyword_matched` with `COUNT` |
-| `engagement` | `SUM` and `AVG` on likes, comments, shares, views |
-| `top_authors` | `GROUP BY author_username`, `ORDER BY COUNT DESC`, `LIMIT 10` |
+| Stat                    | SQL Operation                                                 |
+| ----------------------- | ------------------------------------------------------------- |
+| `total_posts`           | `COUNT(*)` where `project_id = ?`                             |
+| `platform_distribution` | `GROUP BY platform` with `COUNT`                              |
+| `daily_trend`           | `CAST(published_at AS DATE)`, `GROUP BY`, `ORDER BY` day      |
+| `keyword_distribution`  | `GROUP BY keyword_matched` with `COUNT`                       |
+| `engagement`            | `SUM` and `AVG` on likes, comments, shares, views             |
+| `top_authors`           | `GROUP BY author_username`, `ORDER BY COUNT DESC`, `LIMIT 10` |
 
 ---
 
@@ -840,12 +840,12 @@ INFO:     Uvicorn running on http://0.0.0.0:8000
 
 ### Important Notes
 
-| Item | Detail |
-|------|--------|
-| URL changes | Free ngrok URLs change every time you restart |
-| CORS | Already set to `allow_origins=["*"]` so any frontend can connect |
-| Rate limits | Free tier: 20 connections/minute |
-| No code change | Frontend just needs to swap `localhost:8000` with the ngrok URL |
+| Item           | Detail                                                           |
+| -------------- | ---------------------------------------------------------------- |
+| URL changes    | Free ngrok URLs change every time you restart                    |
+| CORS           | Already set to `allow_origins=["*"]` so any frontend can connect |
+| Rate limits    | Free tier: 20 connections/minute                                 |
+| No code change | Frontend just needs to swap `localhost:8000` with the ngrok URL  |
 
 ---
 
@@ -853,21 +853,21 @@ INFO:     Uvicorn running on http://0.0.0.0:8000
 
 ### `requirements.txt` (13 packages)
 
-| Package | Version | Category | Purpose |
-|---------|---------|----------|---------|
-| `fastapi` | 0.115.0 | Framework | Async web API framework |
-| `uvicorn[standard]` | 0.30.0 | Server | ASGI server with hot reload |
-| `sqlalchemy[asyncio]` | 2.0.35 | Database | Async ORM |
-| `asyncpg` | 0.30.0 | Database | PostgreSQL async driver |
-| `passlib[bcrypt]` | 1.7.4 | Auth | Password hashing |
-| `python-jose[cryptography]` | 3.3.0 | Auth | JWT token handling |
-| `python-multipart` | 0.0.12 | Auth | Form data parsing (OAuth2) |
-| `pydantic-settings` | 2.5.0 | Config | .env file loading |
-| `httpx` | 0.27.0 | HTTP | Async HTTP client |
-| `apify-client` | 1.8.0 | Scraping | Apify actor API client |
-| `google-generativeai` | 0.8.0 | LLM | Google Gemini SDK |
-| `groq` | 0.11.0 | LLM | Groq API client |
-| `pyngrok` | 7.2.0 | Tunneling | ngrok integration |
+| Package                     | Version | Category  | Purpose                     |
+| --------------------------- | ------- | --------- | --------------------------- |
+| `fastapi`                   | 0.115.0 | Framework | Async web API framework     |
+| `uvicorn[standard]`         | 0.30.0  | Server    | ASGI server with hot reload |
+| `sqlalchemy[asyncio]`       | 2.0.35  | Database  | Async ORM                   |
+| `asyncpg`                   | 0.30.0  | Database  | PostgreSQL async driver     |
+| `passlib[bcrypt]`           | 1.7.4   | Auth      | Password hashing            |
+| `python-jose[cryptography]` | 3.3.0   | Auth      | JWT token handling          |
+| `python-multipart`          | 0.0.12  | Auth      | Form data parsing (OAuth2)  |
+| `pydantic-settings`         | 2.5.0   | Config    | .env file loading           |
+| `httpx`                     | 0.27.0  | HTTP      | Async HTTP client           |
+| `apify-client`              | 1.8.0   | Scraping  | Apify actor API client      |
+| `google-generativeai`       | 0.8.0   | LLM       | Google Gemini SDK           |
+| `groq`                      | 0.11.0  | LLM       | Groq API client             |
+| `pyngrok`                   | 7.2.0   | Tunneling | ngrok integration           |
 
 ---
 
@@ -938,4 +938,4 @@ python run.py
 
 ---
 
-*This document covers the complete configuration of the TalkWatch MVP backend. For data acquisition research details, see `DATA_ACQUISITION_GUIDE.md`. For the development task plan, see `BACKEND_TASK_PLAN_12_DAYS.md`.*
+_This document covers the complete configuration of the TalkWatch MVP backend. For data acquisition research details, see `DATA_ACQUISITION_GUIDE.md`. For the development task plan, see `BACKEND_TASK_PLAN_12_DAYS.md`._
